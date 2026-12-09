@@ -5,171 +5,321 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f4">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Chanda Carter photographs newborns, maternity, milestones, and families in Boerne and the San Antonio area.">
+  <meta name="description" content="Newborn, maternity, milestone, and family portrait photography by Chanda Carter in Boerne, Texas.">
   <title>Chanda’s Photography | Portraits in Boerne, Texas</title>
-  <link rel="preload" href="italiana.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap">
   <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --paper: #f8f7f4;
+      --wine: #470d1a;
+      --deep: #330812;
+      --muted: #66444b;
+      --rule: #470d1a2b;
+      --display: "GFS Didot", Didot, "Times New Roman", serif;
+      --edge: clamp(1rem, 3.1vw, 3.6rem);
+      --silk: cubic-bezier(.22, 1, .36, 1);
+    }
+    .page-width { width: min(calc(100% - 2 * var(--edge)), 94rem); margin-inline: auto; }
+    .editorial-title { font: 400 clamp(2.7rem, 4.3vw, 5.3rem)/.93 var(--display); letter-spacing: -.06em; text-wrap: balance; }
+    .edition-header { position: relative; z-index: 2; background: var(--paper); }
+    .header-bar { min-height: 5.9rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+    .edition-brand { display: block; width: clamp(10.8rem, 16vw, 14.5rem); mix-blend-mode: multiply; }
+    .edition-brand img { display: block; width: 100%; height: auto; }
+    .edition-nav { display: flex; align-items: center; gap: clamp(1.8rem, 3.7vw, 4.2rem); }
+    .edition-nav a, .phone-links a { font-size: .88rem; font-weight: 500; }
+    .edition-nav a { padding: .55rem 0; transition: color .25s; }
+    .edition-nav a:hover, .phone-links a:hover { color: #985569; }
+    .header-bar > .edition-cta { justify-self: end; }
+    .phone-menu { display: none; }
+    .edition-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: .7rem; width: fit-content;
+      min-height: 2.9rem; padding: .43rem .48rem .43rem 1.07rem; border: 1px solid var(--wine);
+      border-radius: 100vw; background: var(--wine); color: var(--paper); font-size: .83rem;
+      font-weight: 600; white-space: nowrap; transition: background-color .25s, color .25s, transform .35s var(--silk);
+    }
+    .edition-cta:hover { transform: translateY(-2px); background: var(--deep); }
+    .edition-cta.light { background: var(--paper); border-color: var(--paper); color: var(--wine); }
+    .edition-cta.light:hover { background: #e9dbdb; }
+    .round-plus { display: grid; place-items: center; width: 1.72rem; height: 1.72rem; border-radius: 50%; background: var(--paper); color: var(--wine); }
+    .round-plus::before, .round-plus::after { content: ""; grid-area: 1/1; width: .54rem; height: 1px; background: currentColor; }
+    .round-plus::after { transform: rotate(90deg); }
+    .edition-cta.light .round-plus { background: var(--wine); color: var(--paper); }
+    .edition-cover { display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); min-height: clamp(32rem, 44vw, 44rem); border: 1px solid var(--rule); }
+    .cover-editorial { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.7rem, 1.8vw, 1.35rem); padding: 2.1rem clamp(1.2rem, 3vw, 3.3rem); text-align: center; background: #f4f2ee; }
+    .cover-copy-line { display: block; }
+    .cover-editorial h1 { font-size: clamp(2.8rem, 4.3vw, 5.45rem); text-transform: uppercase; }
+    .cover-editorial p { max-width: 24rem; color: var(--muted); font-size: clamp(.86rem, 1.2vw, 1rem); line-height: 1.5; }
+    .cover-inset { width: clamp(6.3rem, 11.3vw, 11.6rem); aspect-ratio: .82; overflow: hidden; background: #714b40; }
+    .cover-inset img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; }
+    .cover-image { position: relative; overflow: hidden; background: #733b33; }
+    .cover-image img, .photograph img, .artist-photo img { position: absolute; inset: -6% 0 auto; height: 112%; width: 100%; object-fit: cover; }
+    .cover-image img { object-position: 52% 40%; transform: translateY(var(--parallax-y, 0)); }
+    .cover-editorial > h1, .cover-editorial > p, .cover-editorial > a, .cover-inset { animation: editorial-arrive .85s var(--silk) both; }
+    .cover-editorial > p { animation-delay: .08s; }
+    .cover-inset { animation-delay: .14s; }
+    .cover-editorial > a { animation-delay: .20s; }
+    @keyframes editorial-arrive { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
+
+    .editorial-quote { position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; min-height: clamp(18rem, 27vw, 27rem); padding: clamp(3rem, 5.7vw, 5.6rem) var(--edge); text-align: center; background: #fff; }
+    .quote-center { position: relative; z-index: 1; display: grid; justify-items: center; gap: .9rem; max-width: min(39rem, 60vw); }
+    .quote-center blockquote { color: #302429; font: 400 clamp(1.6rem, 3.22vw, 3.15rem)/1.07 var(--display); letter-spacing: -.042em; text-wrap: balance; }
+    .quote-credit { font-size: .88rem; font-weight: 600; }
+    .quote-center .detail-link { font-size: .79rem; font-weight: 400; }
+    .quote-flare { width: 1.18rem; }
+    .quote-print { position: absolute; overflow: hidden; width: clamp(4.2rem, 12vw, 10rem); aspect-ratio: .98; border-radius: .48rem; box-shadow: 0 5px 17px #25071220; background: #d2beb2; }
+    .quote-print img { width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--parallax-y, 0)) scale(1.09); }
+    .quote-print.left { left: max(3.7vw, 1rem); top: 23%; rotate: -13deg; }
+    .quote-print.left img { object-position: 44% 44%; }
+    .quote-print.right { right: max(3.7vw, 1rem); bottom: 19%; rotate: 12deg; }
+    .quote-print.right img { object-position: 55% 32%; }
+
+    .editorial-gallery { padding: clamp(3.5rem, 7vw, 7.15rem) 0 clamp(3.7rem, 7.5vw, 7.5rem); }
+    .spread-heading { position: relative; overflow: hidden; padding-block: .22rem; }
+    .spread-track { position: relative; left: 50%; width: max-content; display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 5.4rem); transform: translateX(calc(-50% + var(--parallax-x, 0px))); }
+    .spread-track h2, .spread-echo { color: var(--wine); font: 400 clamp(4rem, 11vw, 12rem)/.93 var(--display); letter-spacing: -.072em; text-transform: uppercase; white-space: nowrap; }
+    .spread-track .spark { width: clamp(.9rem, 2.1vw, 2rem); }
+    .spread-grid { margin-top: clamp(2.6rem, 5.4vw, 5.9rem); display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(.65rem, 1.2vw, 1.1rem); row-gap: clamp(1.9rem, 4vw, 4.1rem); align-items: start; }
+    .gallery-shot:nth-child(1) { grid-column: 1 / span 3; margin-top: clamp(1.8rem, 5vw, 5.4rem); --ratio: .76; }
+    .gallery-shot:nth-child(2) { grid-column: 4 / span 4; --ratio: .74; }
+    .gallery-shot:nth-child(3) { grid-column: 8 / span 2; margin-top: clamp(2.5rem, 6.3vw, 6.3rem); --ratio: .64; }
+    .gallery-shot:nth-child(4) { grid-column: 10 / span 3; margin-top: clamp(.7rem, 2.6vw, 2.9rem); --ratio: .78; }
+    .gallery-shot:nth-child(5) { grid-column: 2 / span 5; --ratio: 1.42; }
+    .gallery-shot:nth-child(6) { grid-column: 8 / span 4; margin-top: clamp(.45rem, 3.4vw, 3.6rem); --ratio: 1.17; }
+    .photograph { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio, .75); overflow: hidden; padding: 0; border: 0; background: #e0d4ce; cursor: zoom-in; }
+    .photograph img { object-position: var(--focus,50% 50%); transform: translateY(var(--parallax-y,0)); transition: scale .9s var(--silk); }
+    .photograph:is(:hover,:focus-visible) img { scale: 1.045; }
+    .zoom-mark { position: absolute; right: .62rem; bottom: .62rem; color: var(--wine); transform: translateY(.22rem); opacity: 0; transition: transform .3s var(--silk), opacity .3s; }
+    .photograph:is(:hover,:focus-visible) .zoom-mark { opacity: 1; transform: none; }
+    .gallery-shot figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .7rem; padding-top: .6rem; color: var(--wine); font-size: .86rem; font-weight: 600; }
+    .detail-link { display: inline-block; width: fit-content; color: var(--wine); font-size: .83rem; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; }
+    .detail-link:hover { color: #8e4257; }
+    .motion-enabled .spread-grid .photograph { transition: opacity .86s var(--silk), translate .86s var(--silk), clip-path 1.05s var(--silk); }
+    .motion-enabled .spread-grid .photograph:not(.is-revealed):not(:focus-within) { opacity: .36; translate: 0 .68rem; clip-path: inset(2% 2% 7%); }
+
+    .artist-spread { display: grid; grid-template-columns: 1.04fr .96fr; border: 1px solid var(--rule); background: #f1ede9; }
+    .artist-photo { position: relative; min-height: clamp(21rem, 37vw, 36rem); overflow: hidden; background: #d6cecc; }
+    .artist-photo img { transform: translateY(var(--parallax-y,0)); object-position: 50% 32%; }
+    .artist-words { align-self: center; display: grid; justify-items: start; gap: 1.05rem; padding: clamp(1.7rem, 5vw, 5.2rem); }
+    .artist-words p { color: var(--muted); max-width: 25rem; font-size: .97rem; }
+    .editorial-inquire { margin-top: clamp(3rem, 6vw, 6rem); padding: clamp(3.2rem, 7vw, 7rem) var(--edge); text-align: center; background: var(--wine); color: var(--paper); }
+    .editorial-inquire > div { display: grid; justify-items: center; gap: 1.25rem; }
+    .editorial-inquire h2 { font-size: clamp(2.6rem, 6.4vw, 6.8rem); }
+    .editorial-inquire p { font-size: .93rem; color: #eadcda; }
+    .edition-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1.2rem; }
+    .edition-footer p, .edition-footer a { font-size: .84rem; }
+    .edition-footer .edition-brand { width: clamp(9.1rem, 12vw, 11.2rem); }
+    .edition-footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .lightbox img { touch-action: pan-y pinch-zoom; }
+
+    @media (max-width: 50rem) {
+      .header-bar { min-height: 4.45rem; grid-template-columns: 1fr auto; }
+      .header-bar .edition-brand { width: clamp(9.3rem, 43vw, 11.5rem); }
+      .edition-nav, .header-bar > .edition-cta { display: none; }
+      .phone-menu { display: block; justify-self: end; }
+      .phone-menu summary { list-style: none; display: flex; align-items: center; gap: .62rem; min-height: 2.75rem; padding: .38rem .84rem; border-radius: 100vw; border: 1px solid var(--rule); font-size: .82rem; cursor: pointer; }
+      .phone-menu summary::-webkit-details-marker { display: none; }
+      .menu-icon { position: relative; display: block; width: .9rem; height: .6rem; }
+      .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 1px; background: currentColor; }
+      .menu-icon::after { top: 7px; }
+      .phone-menu[open] .menu-icon::before { transform: translateY(2.5px) rotate(45deg); }
+      .phone-menu[open] .menu-icon::after { transform: translateY(-2.5px) rotate(-45deg); }
+      .phone-links { position: absolute; left: 0; right: 0; top: 100%; padding: .45rem var(--edge) .75rem; display: grid; background: var(--paper); box-shadow: 0 .8rem 1.5rem #33081212; border-top: 1px solid var(--rule); }
+      .phone-links a { display: block; padding: .83rem .15rem; }
+      .phone-links a + a { border-top: 1px solid var(--rule); }
+      .editorial-quote { min-height: 20rem; }
+      .quote-center { max-width: min(27rem, 75vw); }
+      .quote-print { opacity: .9; }
+      .quote-print.left { left: var(--edge); top: 8%; }
+      .quote-print.right { right: var(--edge); bottom: 8%; }
+      .gallery-shot:nth-child(3) { grid-column: 8 / span 2; }
+    }
+    @media (max-width: 38rem) {
+      .edition-cover { grid-template-columns: minmax(0,1fr); min-height: 0; }
+      .cover-image { grid-row: 1; height: clamp(18rem, 83vw, 26rem); }
+      .cover-image img { object-position: 52% 38%; }
+      .cover-editorial { display: grid; grid-template-columns: minmax(0,1fr) clamp(3.5rem,19vw,5rem); align-items: center; justify-items: start; gap: .58rem .7rem; padding: 1.45rem .96rem; text-align: left; }
+      .cover-editorial h1 { font-size: clamp(1.65rem, 6.7vw, 2.65rem); line-height: .94; }
+      .cover-editorial p { grid-column: 1; font-size: .835rem; max-width: 16.4rem; }
+      .cover-inset { grid-area: 1 / 2 / 3 / 3; width: 100%; justify-self: end; }
+      .cover-editorial > a { grid-column: 1 / -1; margin-top: .25rem; }
+      .edition-cta { font-size: .78rem; min-height: 2.75rem; }
+      .editorial-quote { min-height: 0; padding: 3rem var(--edge) 3.7rem; }
+      .quote-center { max-width: min(22rem, 78vw); gap: .8rem; }
+      .quote-center blockquote { font-size: clamp(1.43rem, 5.9vw, 2rem); }
+      .quote-print { width: clamp(2.5rem, 11.2vw, 4.2rem); }
+      .quote-print.left { top: 10%; left: 5%; }
+      .quote-print.right { bottom: 9%; right: 5%; }
+      .spread-track { position: static; transform: none; width: auto; justify-content: center; }
+      .spread-track > :not(h2) { display: none; }
+      .spread-track h2 { font-size: clamp(3rem, 13vw, 5.7rem); }
+      .spread-grid { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2.1rem; row-gap: 1.45rem; }
+      .spread-grid .gallery-shot:nth-child(n) { grid-column: auto; margin-top: 0; }
+      .spread-grid .gallery-shot:nth-child(odd) { margin-top: 1rem; }
+      .spread-grid .gallery-shot:nth-child(2) { --ratio: .68; }
+      .spread-grid .gallery-shot:nth-child(3) { --ratio: .83; }
+      .spread-grid .gallery-shot:nth-child(5), .spread-grid .gallery-shot:nth-child(6) { --ratio: .92; }
+      .gallery-shot figcaption { font-size: .81rem; }
+      .gallery-shot .detail-link { font-size: .75rem; }
+      .zoom-mark { opacity: .94; transform: none; width: 1.52rem; height: 1.52rem; }
+      .artist-spread { grid-template-columns: minmax(0,1fr); }
+      .artist-photo { min-height: 19rem; }
+      .artist-words { padding: 1.6rem 1.2rem 1.9rem; }
+      .artist-words h2 { font-size: 2.4rem; }
+      .edition-footer { display: grid; grid-template-columns: 1fr auto; gap: .68rem; }
+      .edition-footer .edition-brand { width: 8.1rem; }
+      .edition-footer p { grid-row: 2; grid-column: 1/-1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .motion-enabled .spread-grid .photograph { opacity: 1 !important; translate: none !important; clip-path: none !important; }
+    }
+  </style>
   <script src="site.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography home"></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#galleries">Galleries</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#about">Meet Chanda</a>
-        <a class="header-contact" href="#inquire">Inquire</a>
+  <header class="edition-header">
+    <div class="header-bar page-width">
+      <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography"></a>
+      <nav class="edition-nav" aria-label="Main navigation">
+        <a href="#galleries">Gallery</a><a href="#reviews">Reviews</a><a href="#about">Meet Chanda</a>
       </nav>
+      <a class="edition-cta" href="#inquire">Inquire<span class="round-plus" aria-hidden="true"></span></a>
+      <details class="phone-menu">
+        <summary>Menu<span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav class="phone-links" aria-label="Mobile navigation">
+          <a href="#galleries">Gallery</a><a href="#reviews">Reviews</a><a href="#about">Meet Chanda</a><a href="#inquire">Inquire</a>
+        </nav>
+      </details>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero" aria-label="Photography by Chanda Carter">
-      <div class="hero-stage" data-motion-scene>
-        <h1 class="hero-wordmark" data-depth="77">
-          <img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography">
-        </h1>
-        <div class="hero-maternity" data-depth="-52">
-          <img src="maternity-red.jpg" width="683" height="1024" fetchpriority="high" alt="An expectant mother in a red dress in a sunlit field">
+    <section class="edition-cover page-width" aria-labelledby="cover-title">
+      <div class="cover-editorial">
+        <h1 class="editorial-title" id="cover-title"><span class="cover-copy-line">Hold on to</span><span class="cover-copy-line">the little things.</span></h1>
+        <p>Newborn, maternity and family photography in Boerne, Texas.</p>
+        <figure class="cover-inset"><img src="newborn-knit.jpg" width="683" height="1024" alt="A sleeping newborn nestled in a woven bassinet"></figure>
+        <a class="edition-cta" href="#galleries">Explore the gallery<span class="round-plus" aria-hidden="true"></span></a>
+      </div>
+      <figure class="cover-image" data-motion-scene>
+        <img src="maternity-red.jpg" width="683" height="1024" fetchpriority="high" alt="An expectant mother in a red dress in a sunlit field" data-depth="13">
+      </figure>
+    </section>
+
+    <section class="editorial-quote" id="reviews" aria-label="Client review">
+      <figure class="quote-print left" data-motion-scene aria-hidden="true"><img src="family-mother.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="-12"></figure>
+      <figure class="quote-center" data-reveal>
+        <span class="spark quote-flare" aria-hidden="true"></span>
+        <blockquote>“Chanda is a <em>baby whisperer!</em> Not only was she great, but her studio is stunning!!”</blockquote>
+        <figcaption class="quote-credit">Meredith S.</figcaption>
+        <a class="detail-link" href="https://chandasphotography.com/raves-oh-baby/">Read more client reviews</a>
+      </figure>
+      <figure class="quote-print right" data-motion-scene aria-hidden="true"><img src="newborn-lace.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="12"></figure>
+    </section>
+
+    <section class="editorial-gallery" id="galleries" aria-labelledby="gallery-title">
+      <div class="spread-heading" data-motion-scene>
+        <div class="spread-track" data-drift="84">
+          <span class="spread-echo" aria-hidden="true">Moments</span><span class="spark" aria-hidden="true"></span>
+          <h2 id="gallery-title">Portraits</h2>
+          <span class="spark" aria-hidden="true"></span><span class="spread-echo" aria-hidden="true">Moments</span>
         </div>
-        <div class="hero-newborn" data-depth="41">
-          <img src="newborn-knit.jpg" width="683" height="1024" fetchpriority="high" alt="A sleeping newborn in a woven bassinet, wrapped in brown knit">
-        </div>
-        <span class="spark hero-spark hero-spark-one" aria-hidden="true"></span>
-        <span class="spark hero-spark hero-spark-two" aria-hidden="true"></span>
       </div>
-      <div class="hero-action">
-        <a class="button" href="#galleries">Explore the galleries<span class="button-mark" aria-hidden="true"></span></a>
-      </div>
-    </section>
-
-    <section class="galleries" id="galleries" aria-labelledby="galleries-title">
-      <div class="gallery-band" data-motion-scene>
-        <div class="gallery-band-track" data-drift="118">
-          <span class="repeat-title" aria-hidden="true">Galleries</span>
-          <span class="spark" aria-hidden="true"></span>
-          <h2 class="display" id="galleries-title">Galleries</h2>
-          <span class="spark" aria-hidden="true"></span>
-          <span class="repeat-title" aria-hidden="true">Galleries</span>
-        </div>
-      </div>
-      <div class="session-grid wrap" data-reveal>
-        <article class="session">
-          <a class="session-image" href="https://chandasphotography.com/gallery/san-antonio-baby-photography-gallery/" aria-label="View newborn gallery">
-            <img src="newborn-bow.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A sleeping newborn wearing a linen bow">
-          </a>
-          <h3>Newborn</h3>
-          <a class="session-link" href="https://chandasphotography.com/newborns/">View packages</a>
-        </article>
-        <article class="session">
-          <a class="session-image" href="https://chandasphotography.com/gallery/san-antonio-maternity-photography-gallery/" aria-label="View maternity gallery">
-            <img src="maternity-river.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="An expectant mother in a black hat at the edge of a river">
-          </a>
-          <h3>Maternity</h3>
-          <a class="session-link" href="https://chandasphotography.com/maternity/">View packages</a>
-        </article>
-        <article class="session">
-          <a class="session-image" href="https://chandasphotography.com/cake-smash/" aria-label="View milestone gallery">
-            <img src="milestone.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A smiling baby sitting up for a milestone portrait">
-          </a>
-          <h3>Milestones</h3>
-          <a class="session-link" href="https://chandasphotography.com/oh-baby-investment/">View packages</a>
-        </article>
-        <article class="session">
-          <a class="session-image" href="https://chandasphotography.com/gallery/san-antonio-family-photography-gallery/" aria-label="View family gallery">
-            <img src="family-mother.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A parent holding her child in golden evening light">
-          </a>
-          <h3>Family</h3>
-          <a class="session-link" href="https://chandasphotography.com/other-investments/">View packages</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
-      <header class="portfolio-heading wrap" data-reveal>
-        <h2 class="display" id="portfolio-title">In the frame</h2>
-      </header>
-      <div class="reel">
-        <figure class="reel-frame reel-newborn" data-motion-scene>
-          <button class="reel-photo" type="button" data-reveal="wipe" data-portrait data-caption="Newborn" aria-label="Enlarge newborn portrait with roses" aria-haspopup="dialog">
-            <img src="newborn-roses.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="A sleeping newborn beside a cluster of blush roses" data-depth="60">
-            <span class="photo-zoom button-mark" aria-hidden="true"></span>
+      <div class="spread-grid reel page-width" id="portfolio">
+        <figure class="gallery-shot" data-motion-scene>
+          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Newborn" aria-label="Enlarge newborn portrait" aria-haspopup="dialog">
+            <img src="newborn-bow.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A newborn sleeping in a linen bow beside a plush toy" data-depth="17" style="--focus:55% 45%">
+            <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption><a href="https://chandasphotography.com/gallery/san-antonio-baby-photography-gallery/">Newborn portraits</a></figcaption>
+          <figcaption><span>Newborn</span><a class="detail-link" href="https://chandasphotography.com/gallery/san-antonio-baby-photography-gallery/">View gallery</a></figcaption>
         </figure>
-        <figure class="reel-frame reel-maternity" data-motion-scene>
-          <button class="reel-photo" type="button" data-reveal="wipe" data-portrait data-caption="Maternity" aria-label="Enlarge maternity portrait with couple" aria-haspopup="dialog">
-            <img src="maternity-couple.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="An expectant couple sharing a quiet moment in a field at sunset" data-depth="60">
-            <span class="photo-zoom button-mark" aria-hidden="true"></span>
+        <figure class="gallery-shot" data-motion-scene>
+          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Maternity" aria-label="Enlarge maternity portrait" aria-haspopup="dialog">
+            <img src="maternity-river.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A mother-to-be beside a sunlit river" data-depth="-20" style="--focus:51% 48%">
+            <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption><a href="https://chandasphotography.com/gallery/san-antonio-maternity-photography-gallery/">Maternity portraits</a></figcaption>
+          <figcaption><span>Maternity</span><a class="detail-link" href="https://chandasphotography.com/gallery/san-antonio-maternity-photography-gallery/">View gallery</a></figcaption>
         </figure>
-        <figure class="reel-frame reel-family" data-motion-scene>
-          <button class="reel-photo" type="button" data-reveal="wipe" data-portrait data-caption="Family" aria-label="Enlarge portrait of parents and baby" aria-haspopup="dialog">
-            <img src="family-together.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="Two parents touching foreheads while holding their smiling baby" data-depth="60">
-            <span class="photo-zoom button-mark" aria-hidden="true"></span>
+        <figure class="gallery-shot" data-motion-scene>
+          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Milestones" aria-label="Enlarge baby milestone portrait" aria-haspopup="dialog">
+            <img src="milestone.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A smiling baby sitting up for a milestone portrait" data-depth="14" style="--focus:50% 41%">
+            <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <div class="reel-companion" aria-hidden="true" data-reveal="wipe">
-            <img src="family-mother.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="-38">
-          </div>
-          <figcaption><a href="https://chandasphotography.com/gallery/san-antonio-family-photography-gallery/">Family portraits</a></figcaption>
+          <figcaption><span>Milestones</span><a class="detail-link" href="https://chandasphotography.com/cake-smash/">View gallery</a></figcaption>
+        </figure>
+        <figure class="gallery-shot" data-motion-scene>
+          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Family" aria-label="Enlarge family portrait" aria-haspopup="dialog">
+            <img src="family-together.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="Parents holding their smiling baby" data-depth="-18" style="--focus:56% 38%">
+            <span class="round-plus zoom-mark" aria-hidden="true"></span>
+          </button>
+          <figcaption><span>Family</span><a class="detail-link" href="https://chandasphotography.com/gallery/san-antonio-family-photography-gallery/">View gallery</a></figcaption>
+        </figure>
+        <figure class="gallery-shot" data-motion-scene>
+          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Newborn" aria-label="Enlarge newborn portrait with roses" aria-haspopup="dialog">
+            <img src="newborn-roses.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="A sleeping newborn next to a cluster of blush roses" data-depth="19" style="--focus:54% 46%">
+            <span class="round-plus zoom-mark" aria-hidden="true"></span>
+          </button>
+          <figcaption><span>Newborn</span></figcaption>
+        </figure>
+        <figure class="gallery-shot" data-motion-scene>
+          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Maternity" aria-label="Enlarge maternity portrait of a couple" aria-haspopup="dialog">
+            <img src="maternity-couple.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="An expectant couple in a field at sunset" data-depth="-17" style="--focus:45% 52%">
+            <span class="round-plus zoom-mark" aria-hidden="true"></span>
+          </button>
+          <figcaption><span>Maternity</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="about-photo" data-reveal="wipe" data-motion-scene>
-        <img src="chanda.jpg" width="1621" height="2560" loading="lazy" decoding="async" alt="Chanda Carter, portrait photographer" data-depth="47">
-      </div>
-      <div class="about-copy" data-reveal>
-        <h2 class="display" id="about-title">Meet Chanda</h2>
-        <p>I photograph newborns and families in Boerne, Texas.</p>
-        <a class="text-link" href="https://chandasphotography.com/san-antonio-baby-photography-about-us/">About Chanda</a>
-        <figure class="review">
-          <blockquote>“Chanda is a baby whisperer!”</blockquote>
-          <figcaption><a href="https://chandasphotography.com/raves-oh-baby/">Meredith S.</a></figcaption>
-        </figure>
+    <section class="artist-spread page-width" id="about" aria-labelledby="artist-title">
+      <figure class="artist-photo" data-motion-scene><img src="chanda.jpg" width="1621" height="2560" loading="lazy" decoding="async" alt="Chanda Carter, portrait photographer" data-depth="14"></figure>
+      <div class="artist-words" data-reveal>
+        <h2 class="editorial-title" id="artist-title">Meet Chanda</h2>
+        <p>I’m a portrait photographer in Boerne, Texas, specializing in newborns and children. I’d love to photograph your family.</p>
+        <a class="detail-link" href="https://chandasphotography.com/san-antonio-baby-photography-about-us/">More about Chanda</a>
       </div>
     </section>
-
-    <section class="inquire" id="inquire" aria-labelledby="inquire-title">
-      <div class="inquire-copy" data-reveal>
-        <h2 class="display" id="inquire-title">Plan your session</h2>
-        <a class="button button-light" href="https://chandasphotography.com/contact-chanda/">Inquire with Chanda<span class="button-mark" aria-hidden="true"></span></a>
-      </div>
-      <div class="inquire-photo" data-reveal="wipe" data-motion-scene>
-        <img src="newborn-lace.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A newborn asleep in a lace wrap with a small posy" data-depth="45">
+    <section class="editorial-inquire" id="inquire" aria-labelledby="inquire-title">
+      <div data-reveal>
+        <h2 class="editorial-title" id="inquire-title">Plan your session.</h2>
+        <p>Portrait sessions in Boerne and the San Antonio area.</p>
+        <a class="edition-cta light" href="https://chandasphotography.com/contact-chanda/">Inquire with Chanda<span class="round-plus" aria-hidden="true"></span></a>
       </div>
     </section>
   </main>
-
-  <footer class="footer wrap">
-    <a class="brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography, back to top"></a>
-    <p>Boerne, Texas · San Antonio area</p>
-    <nav aria-label="Studio links">
-      <a class="text-link" href="https://www.instagram.com/chandasphoto/">Instagram</a>
-      <a class="text-link" href="https://chandasphotography.com/contact-chanda/">Contact</a>
-    </nav>
-    <p class="credit">Photos by <a href="https://chandasphotography.com/">Chanda’s Photography</a></p>
+  <footer class="edition-footer page-width">
+    <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography, back to top"></a>
+    <p>Photographs by <a href="https://chandasphotography.com/">Chanda’s Photography</a></p>
+    <nav aria-label="Studio links"><a class="detail-link" href="https://www.instagram.com/chandasphoto/">Instagram</a><a class="detail-link" href="https://chandasphotography.com/contact-chanda/">Contact</a></nav>
   </footer>
-
   <dialog class="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
-      <div class="lightbox-bar">
-        <h2 class="display" id="lightbox-title">Portraits</h2>
-        <form method="dialog"><button class="button button-outline" type="submit">Close</button></form>
-      </div>
-      <figure>
-        <img alt="">
-        <figcaption aria-live="polite"></figcaption>
-      </figure>
-      <div class="lightbox-controls">
-        <button class="button button-outline" type="button" data-step="-1">Previous</button>
-        <button class="button button-outline" type="button" data-step="1">Next</button>
-      </div>
+      <div class="lightbox-bar"><h2 class="display" id="lightbox-title">Portraits</h2><form method="dialog"><button class="button button-outline" type="submit">Close</button></form></div>
+      <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+      <div class="lightbox-controls"><button class="button button-outline" type="button" data-step="-1">Previous</button><button class="button button-outline" type="button" data-step="1">Next</button></div>
     </div>
   </dialog>
+  <script>
+    const mobileNav = document.querySelector('.phone-menu');
+    const mobileMenuToggle = mobileNav.querySelector('summary');
+    mobileNav.querySelector('nav').addEventListener('click', (event) => {
+      if (event.target.closest('a')) mobileNav.open = false;
+    });
+    mobileNav.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileNav.open) {
+        mobileNav.open = false;
+        mobileMenuToggle.focus();
+      }
+    });
+    const galleryPreviewImage = document.querySelector('.lightbox img');
+    galleryPreviewImage.addEventListener('load', () => {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        galleryPreviewImage.animate([{ opacity: .28, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 330, easing: 'ease-out' });
+      }
+    });
+  </script>
 </body>
 </html>
