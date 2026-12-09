@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f4">
+  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
   <meta name="description" content="Newborn, maternity, milestone, and family portrait photography by Chanda Carter in Boerne, Texas.">
   <title>Chanda’s Photography | Portraits in Boerne, Texas</title>
@@ -13,12 +13,12 @@
   <link rel="stylesheet" href="style.css">
   <style>
     :root {
-      --paper: #f8f7f4;
+      --paper: #fff;
       --wine: #470d1a;
       --deep: #330812;
       --muted: #66444b;
-      --rule: #470d1a2b;
-      --display: "GFS Didot", Didot, "Times New Roman", serif;
+      --rule: transparent;
+      --display: "Blore DEMO", "Blore", "GFS Didot", Didot, "Times New Roman", serif;
       --edge: clamp(1rem, 3.1vw, 3.6rem);
       --silk: cubic-bezier(.22, 1, .36, 1);
     }
@@ -36,29 +36,27 @@
     .phone-menu { display: none; }
     .edition-cta {
       display: inline-flex; align-items: center; justify-content: center; gap: .7rem; width: fit-content;
-      min-height: 2.9rem; padding: .43rem .48rem .43rem 1.07rem; border: 1px solid var(--wine);
+      min-height: 2.9rem; padding: .43rem .48rem .43rem 1.07rem; border: 0;
       border-radius: 100vw; background: var(--wine); color: var(--paper); font-size: .83rem;
       font-weight: 600; white-space: nowrap; transition: background-color .25s, color .25s, transform .35s var(--silk);
     }
     .edition-cta:hover { transform: translateY(-2px); background: var(--deep); }
-    .edition-cta.light { background: var(--paper); border-color: var(--paper); color: var(--wine); }
-    .edition-cta.light:hover { background: #e9dbdb; }
+    .edition-cta.light { background: var(--paper); color: var(--wine); }
+    .edition-cta.light:hover { background: #efeff1; }
     .round-plus { display: grid; place-items: center; width: 1.72rem; height: 1.72rem; border-radius: 50%; background: var(--paper); color: var(--wine); }
     .round-plus::before, .round-plus::after { content: ""; grid-area: 1/1; width: .54rem; height: 1px; background: currentColor; }
     .round-plus::after { transform: rotate(90deg); }
     .edition-cta.light .round-plus { background: var(--wine); color: var(--paper); }
-    .edition-cover { display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); min-height: clamp(32rem, 44vw, 44rem); border: 1px solid var(--rule); }
-    .cover-editorial { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.7rem, 1.8vw, 1.35rem); padding: 2.1rem clamp(1.2rem, 3vw, 3.3rem); text-align: center; background: #f4f2ee; }
+    .edition-cover { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr); min-height: clamp(36rem, calc(100svh - 5.9rem), 56rem); overflow: hidden; }
+    .cover-editorial { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.7rem, 1.8vw, 1.35rem); padding: 2.1rem clamp(1.2rem, 3vw, 3.3rem); text-align: center; background: var(--paper); }
     .cover-copy-line { display: block; }
     .cover-editorial h1 { font-size: clamp(2.8rem, 4.3vw, 5.45rem); text-transform: uppercase; }
-    .cover-editorial p { max-width: 24rem; color: var(--muted); font-size: clamp(.86rem, 1.2vw, 1rem); line-height: 1.5; }
-    .cover-inset { width: clamp(6.3rem, 11.3vw, 11.6rem); aspect-ratio: .82; overflow: hidden; background: #714b40; }
+    .cover-inset { width: clamp(7.5rem, 12vw, 12.1rem); aspect-ratio: .81; overflow: hidden; background: var(--deep); }
     .cover-inset img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; }
-    .cover-image { position: relative; overflow: hidden; background: #733b33; }
+    .cover-image { position: relative; overflow: hidden; background: var(--deep); }
     .cover-image img, .photograph img, .artist-photo img { position: absolute; inset: -6% 0 auto; height: 112%; width: 100%; object-fit: cover; }
     .cover-image img { object-position: 52% 40%; transform: translateY(var(--parallax-y, 0)); }
-    .cover-editorial > h1, .cover-editorial > p, .cover-editorial > a, .cover-inset { animation: editorial-arrive .85s var(--silk) both; }
-    .cover-editorial > p { animation-delay: .08s; }
+    .cover-editorial > h1, .cover-editorial > a, .cover-inset { animation: editorial-arrive .85s var(--silk) both; }
     .cover-inset { animation-delay: .14s; }
     .cover-editorial > a { animation-delay: .20s; }
     @keyframes editorial-arrive { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
@@ -69,7 +67,7 @@
     .quote-credit { font-size: .88rem; font-weight: 600; }
     .quote-center .detail-link { font-size: .79rem; font-weight: 400; }
     .quote-flare { width: 1.18rem; }
-    .quote-print { position: absolute; overflow: hidden; width: clamp(4.2rem, 12vw, 10rem); aspect-ratio: .98; border-radius: .48rem; box-shadow: 0 5px 17px #25071220; background: #d2beb2; }
+    .quote-print { position: absolute; overflow: hidden; width: clamp(4.2rem, 12vw, 10rem); aspect-ratio: .98; border-radius: .48rem; box-shadow: 0 5px 17px #25071220; background: #efeff1; }
     .quote-print img { width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--parallax-y, 0)) scale(1.09); }
     .quote-print.left { left: max(3.7vw, 1rem); top: 23%; rotate: -13deg; }
     .quote-print.left img { object-position: 44% 44%; }
@@ -88,7 +86,7 @@
     .gallery-shot:nth-child(4) { grid-column: 10 / span 3; margin-top: clamp(.7rem, 2.6vw, 2.9rem); --ratio: .78; }
     .gallery-shot:nth-child(5) { grid-column: 2 / span 5; --ratio: 1.42; }
     .gallery-shot:nth-child(6) { grid-column: 8 / span 4; margin-top: clamp(.45rem, 3.4vw, 3.6rem); --ratio: 1.17; }
-    .photograph { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio, .75); overflow: hidden; padding: 0; border: 0; background: #e0d4ce; cursor: zoom-in; }
+    .photograph { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio, .75); overflow: hidden; padding: 0; border: 0; background: #efeff1; cursor: zoom-in; isolation: isolate; }
     .photograph img { object-position: var(--focus,50% 50%); transform: translateY(var(--parallax-y,0)); transition: scale .9s var(--silk); }
     .photograph:is(:hover,:focus-visible) img { scale: 1.045; }
     .zoom-mark { position: absolute; right: .62rem; bottom: .62rem; color: var(--wine); transform: translateY(.22rem); opacity: 0; transition: transform .3s var(--silk), opacity .3s; }
@@ -99,8 +97,8 @@
     .motion-enabled .spread-grid .photograph { transition: opacity .86s var(--silk), translate .86s var(--silk), clip-path 1.05s var(--silk); }
     .motion-enabled .spread-grid .photograph:not(.is-revealed):not(:focus-within) { opacity: .36; translate: 0 .68rem; clip-path: inset(2% 2% 7%); }
 
-    .artist-spread { display: grid; grid-template-columns: 1.04fr .96fr; border: 1px solid var(--rule); background: #f1ede9; }
-    .artist-photo { position: relative; min-height: clamp(21rem, 37vw, 36rem); overflow: hidden; background: #d6cecc; }
+    .artist-spread { display: grid; grid-template-columns: 1.04fr .96fr; background: #fff; }
+    .artist-photo { position: relative; min-height: clamp(21rem, 37vw, 36rem); overflow: hidden; background: #efeff1; }
     .artist-photo img { transform: translateY(var(--parallax-y,0)); object-position: 50% 32%; }
     .artist-words { align-self: center; display: grid; justify-items: start; gap: 1.05rem; padding: clamp(1.7rem, 5vw, 5.2rem); }
     .artist-words p { color: var(--muted); max-width: 25rem; font-size: .97rem; }
@@ -112,23 +110,35 @@
     .edition-footer p, .edition-footer a { font-size: .84rem; }
     .edition-footer .edition-brand { width: clamp(9.1rem, 12vw, 11.2rem); }
     .edition-footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
-    .lightbox img { touch-action: pan-y pinch-zoom; }
+    .lightbox, .lightbox .button { border: 0; }
+    .lightbox .button-outline { background: #efeff1; color: var(--wine); }
+    .lightbox img { touch-action: pan-y pinch-zoom; background: #efeff1; }
+    .zoom-mark { z-index: 2; }
+    .gallery-ripple {
+      position: absolute; z-index: 1; display: block; width: var(--ripple-size); aspect-ratio: 1;
+      border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle closest-side, transparent 30%, #ffffff59 34%, #170c1426 37%, transparent 43%, transparent 49%, #ffffff66 52%, #170c1436 55%, transparent 60%, transparent 67%, #ffffff78 70%, transparent 77%);
+      animation: spread-ripple 1.05s cubic-bezier(.14,.66,.28,1) both;
+    }
+    @keyframes spread-ripple {
+      from { opacity: .85; transform: translate(-50%, -50%) scale(.035); }
+      to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+    }
 
     @media (max-width: 50rem) {
       .header-bar { min-height: 4.45rem; grid-template-columns: 1fr auto; }
       .header-bar .edition-brand { width: clamp(9.3rem, 43vw, 11.5rem); }
       .edition-nav, .header-bar > .edition-cta { display: none; }
       .phone-menu { display: block; justify-self: end; }
-      .phone-menu summary { list-style: none; display: flex; align-items: center; gap: .62rem; min-height: 2.75rem; padding: .38rem .84rem; border-radius: 100vw; border: 1px solid var(--rule); font-size: .82rem; cursor: pointer; }
+      .phone-menu summary { list-style: none; display: flex; align-items: center; gap: .62rem; min-height: 2.75rem; padding: .38rem .84rem; border-radius: 100vw; border: 0; background: #f3f3f5; font-size: .82rem; cursor: pointer; }
       .phone-menu summary::-webkit-details-marker { display: none; }
       .menu-icon { position: relative; display: block; width: .9rem; height: .6rem; }
       .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 1px; background: currentColor; }
       .menu-icon::after { top: 7px; }
       .phone-menu[open] .menu-icon::before { transform: translateY(2.5px) rotate(45deg); }
       .phone-menu[open] .menu-icon::after { transform: translateY(-2.5px) rotate(-45deg); }
-      .phone-links { position: absolute; left: 0; right: 0; top: 100%; padding: .45rem var(--edge) .75rem; display: grid; background: var(--paper); box-shadow: 0 .8rem 1.5rem #33081212; border-top: 1px solid var(--rule); }
+      .phone-links { position: absolute; left: 0; right: 0; top: 100%; padding: .45rem var(--edge) .75rem; display: grid; background: var(--paper); box-shadow: 0 .8rem 1.5rem #33081212; }
       .phone-links a { display: block; padding: .83rem .15rem; }
-      .phone-links a + a { border-top: 1px solid var(--rule); }
       .editorial-quote { min-height: 20rem; }
       .quote-center { max-width: min(27rem, 75vw); }
       .quote-print { opacity: .9; }
@@ -138,13 +148,12 @@
     }
     @media (max-width: 38rem) {
       .edition-cover { grid-template-columns: minmax(0,1fr); min-height: 0; }
-      .cover-image { grid-row: 1; height: clamp(18rem, 83vw, 26rem); }
+      .cover-image { grid-row: 1; height: clamp(18rem, 90vw, 29rem); }
       .cover-image img { object-position: 52% 38%; }
       .cover-editorial { display: grid; grid-template-columns: minmax(0,1fr) clamp(3.5rem,19vw,5rem); align-items: center; justify-items: start; gap: .58rem .7rem; padding: 1.45rem .96rem; text-align: left; }
       .cover-editorial h1 { font-size: clamp(1.65rem, 6.7vw, 2.65rem); line-height: .94; }
-      .cover-editorial p { grid-column: 1; font-size: .835rem; max-width: 16.4rem; }
       .cover-inset { grid-area: 1 / 2 / 3 / 3; width: 100%; justify-self: end; }
-      .cover-editorial > a { grid-column: 1 / -1; margin-top: .25rem; }
+      .cover-editorial > a { grid-column: 1; margin-top: .5rem; }
       .edition-cta { font-size: .78rem; min-height: 2.75rem; }
       .editorial-quote { min-height: 0; padding: 3rem var(--edge) 3.7rem; }
       .quote-center { max-width: min(22rem, 78vw); gap: .8rem; }
@@ -197,10 +206,9 @@
     </div>
   </header>
   <main id="main">
-    <section class="edition-cover page-width" aria-labelledby="cover-title">
+    <section class="edition-cover" aria-labelledby="cover-title">
       <div class="cover-editorial">
-        <h1 class="editorial-title" id="cover-title"><span class="cover-copy-line">Hold on to</span><span class="cover-copy-line">the little things.</span></h1>
-        <p>Newborn, maternity and family photography in Boerne, Texas.</p>
+        <h1 class="editorial-title" id="cover-title"><span class="cover-copy-line">Portraits for</span><span class="cover-copy-line">Generations.</span></h1>
         <figure class="cover-inset"><img src="newborn-knit.jpg" width="683" height="1024" alt="A sleeping newborn nestled in a woven bassinet"></figure>
         <a class="edition-cta" href="#galleries">Explore the gallery<span class="round-plus" aria-hidden="true"></span></a>
       </div>
@@ -313,6 +321,26 @@
         mobileNav.open = false;
         mobileMenuToggle.focus();
       }
+    });
+    const rippleMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function startGalleryRipple(event) {
+      if (rippleMotion.matches || (event.type === 'pointerenter' && event.pointerType !== 'mouse')) return;
+      const frame = event.currentTarget;
+      const bounds = frame.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      frame.querySelector('.gallery-ripple')?.remove();
+      const ripple = document.createElement('span');
+      ripple.className = 'gallery-ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      ripple.style.left = (event.clientX - bounds.left) + 'px';
+      ripple.style.top = (event.clientY - bounds.top) + 'px';
+      ripple.style.setProperty('--ripple-size', (Math.hypot(bounds.width, bounds.height) * 2.9) + 'px');
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+      frame.append(ripple);
+    }
+    document.querySelectorAll('.photograph').forEach((frame) => {
+      frame.addEventListener('pointerenter', startGalleryRipple);
+      frame.addEventListener('pointerdown', startGalleryRipple, { passive: true });
     });
     const galleryPreviewImage = document.querySelector('.lightbox img');
     galleryPreviewImage.addEventListener('load', () => {
