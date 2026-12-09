@@ -1,6 +1,7 @@
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const smallScreen = window.matchMedia("(max-width: 47.99rem)");
 const revealTargets = document.querySelectorAll("[data-reveal]");
+const revealInset = 32;
 const reel = document.querySelector(".reel");
 const reelFrames = Array.from(reel.querySelectorAll(".reel-frame"));
 const scenes = Array.from(document.querySelectorAll("[data-motion-scene]"), (element) => ({
@@ -18,7 +19,7 @@ const revealObserver = "IntersectionObserver" in window
         entry.target.classList.add("is-revealed");
         observer.unobserve(entry.target);
       }
-    }, { threshold: 0.13, rootMargin: "0px 0px 24px" })
+    }, { threshold: 0, rootMargin: `0px 0px -${revealInset}px 0px` })
   : null;
 
 function renderMotion() {
@@ -26,7 +27,7 @@ function renderMotion() {
   if (motionPreference.matches) return;
 
   const height = window.innerHeight;
-  const strength = smallScreen.matches ? 0.75 : 1;
+  const strength = smallScreen.matches ? 0.55 : 1;
   const reelTop = reel.getBoundingClientRect().top;
   const frameStarts = [];
   let frameStart = reelTop;
@@ -66,13 +67,19 @@ function scheduleMotion() {
 
 function matchMotionPreference() {
   const enabled = !motionPreference.matches && Boolean(revealObserver);
-  document.documentElement.classList.toggle("motion-enabled", enabled);
   revealObserver?.disconnect();
   if (enabled) {
-    revealTargets.forEach((target) => {
-      if (!target.classList.contains("is-revealed")) revealObserver.observe(target);
-    });
+    const revealLine = window.innerHeight - revealInset;
+    for (const target of revealTargets) {
+      if (target.classList.contains("is-revealed")) continue;
+      if (target.getBoundingClientRect().top <= revealLine) {
+        target.classList.add("is-revealed");
+      } else {
+        revealObserver.observe(target);
+      }
+    }
   }
+  document.documentElement.classList.toggle("motion-enabled", enabled);
   scheduleMotion();
 }
 
