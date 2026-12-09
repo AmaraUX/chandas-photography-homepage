@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
   <meta name="description" content="Newborn, maternity, milestone, and family portrait photography by Chanda Carter in Boerne and Greater San Antonio, Texas.">
-  <title>Chandaâ€™s Photography | Portraits in Boerne, Texas</title>
+  <title>Chanda’s Photography | Portraits in Boerne, Texas</title>
   <link rel="stylesheet" href="style.css">
   <style>
     /* Align the locally installed Blore display face with the bundled serif. */
@@ -30,6 +30,7 @@
       --display: "Blore Local", Italiana, Didot, Georgia, serif;
       --edge: clamp(1rem, 3.1vw, 3.6rem);
       --silk: cubic-bezier(.22, 1, .36, 1);
+      --scroll-ease: cubic-bezier(.22, .61, .36, 1);
     }
     .page-width {
       width: min(calc(100% - 2 * var(--edge)), 94rem);
@@ -216,7 +217,7 @@
       display: flex;
       align-items: center;
       gap: clamp(1.5rem, 4vw, 5.4rem);
-      transform: translate3d(calc(-50% + var(--parallax-x, 0px)), 0, 0);
+      transform: translateX(-50%);
     }
     .spread-track h2, .spread-echo {
       color: var(--wine);
@@ -235,9 +236,9 @@
       align-items: start;
     }
     .gallery-shot:nth-child(1) { margin-top: clamp(2rem, 5vw, 5rem); --ratio: .72; }
-    .gallery-shot:nth-child(2) { --ratio: .78; --reveal-delay: 65ms; }
-    .gallery-shot:nth-child(3) { margin-top: clamp(2.6rem, 7vw, 7rem); --ratio: .72; --reveal-delay: 120ms; }
-    .gallery-shot:nth-child(4) { margin-top: clamp(1rem, 3vw, 3.15rem); --ratio: .77; --reveal-delay: 165ms; }
+    .gallery-shot:nth-child(2) { --ratio: .78; --photo-delay: 45ms; }
+    .gallery-shot:nth-child(3) { margin-top: clamp(2.6rem, 7vw, 7rem); --ratio: .72; --photo-delay: 80ms; }
+    .gallery-shot:nth-child(4) { margin-top: clamp(1rem, 3vw, 3.15rem); --ratio: .77; --photo-delay: 115ms; }
     .photograph {
       display: block;
       width: 100%;
@@ -249,7 +250,8 @@
     }
     .photograph img {
       object-position: var(--focus, 50% 50%);
-      transition: scale 1.1s var(--silk), clip-path 1.1s var(--silk);
+      scale: 1;
+      transition: scale .82s var(--scroll-ease), clip-path .74s var(--scroll-ease) var(--photo-delay, 0ms);
     }
     @media (hover: hover) {
       .photograph:hover img { scale: 1.018; }
@@ -294,17 +296,27 @@
       transition: color .25s;
     }
     .detail-link:hover { color: #8e4257; }
-    .motion-enabled [data-reveal] {
-      transition: opacity .9s var(--silk), translate .95s var(--silk);
-      transition-delay: var(--reveal-delay, 0ms);
+    .motion-enabled [data-reveal="copy"] {
+      transition: opacity .5s ease-out, translate .62s var(--scroll-ease);
     }
-    .motion-enabled [data-reveal]:not(.is-revealed):not(:focus-within) {
-      opacity: .1;
-      translate: 0 clamp(1.1rem, 2.7vw, 2rem);
+    .motion-enabled [data-reveal="copy"]:not(.is-revealed):not(:focus-within) {
+      opacity: .48;
+      translate: 0 .55rem;
     }
-    .motion-enabled .photograph img { clip-path: inset(0); }
-    .motion-enabled .photograph:not(.is-revealed):not(:focus-within) img {
-      clip-path: inset(0 0 14% 0);
+    .motion-enabled [data-reveal="portrait"] { transition: opacity .64s var(--scroll-ease); }
+    .motion-enabled [data-reveal="portrait"]:not(.is-revealed) {
+      opacity: .72;
+      translate: none;
+    }
+    .motion-enabled [data-reveal="gallery"] { transition: none; }
+    .motion-enabled [data-reveal="gallery"]:not(.is-revealed):not(:focus-within) {
+      opacity: 1;
+      translate: none;
+    }
+    .motion-enabled [data-reveal="gallery"] .photograph img { clip-path: inset(0); }
+    .motion-enabled [data-reveal="gallery"]:not(.is-revealed):not(:focus-within) .photograph img {
+      clip-path: inset(17% 0 0);
+      scale: 1.033;
     }
     .artist-spread {
       display: grid;
@@ -316,7 +328,7 @@
     }
     .artist-photo { width: 100%; }
     .artist-photo img { width: 100%; height: auto; }
-    .artist-words { display: grid; justify-items: start; gap: 1.15rem; --reveal-delay: 95ms; }
+    .artist-words { display: grid; justify-items: start; gap: 1.15rem; }
     .artist-words p { color: var(--muted); max-width: 26rem; font-size: 1rem; }
     .editorial-inquire {
       padding: clamp(3.7rem, 7vw, 7rem) var(--edge);
@@ -340,6 +352,7 @@
     .edition-footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
     .lightbox, .lightbox .button { border: 0; }
     .lightbox .button-outline { background: #efeff1; color: var(--wine); }
+    .lightbox-photo { position: relative; isolation: isolate; overflow: hidden; }
     .lightbox img { touch-action: pan-y pinch-zoom; background: #efeff1; }
     .lightbox-bar .display { letter-spacing: .009em; line-height: 1.15; }
 
@@ -412,14 +425,14 @@
       .spread-track > :not(h2) { display: none; }
       .spread-track h2 { font-size: clamp(2.85rem, 15vw, 5.7rem); }
       .spread-grid { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2rem; row-gap: 1.55rem; }
-      .spread-grid .gallery-shot { margin-top: 0; --reveal-delay: 0ms; }
+      .spread-grid .gallery-shot { margin-top: 0; --photo-delay: 0ms; }
       .spread-grid .gallery-shot:nth-child(odd) { margin-top: 1.1rem; }
-      .spread-grid .gallery-shot:nth-child(even) { --reveal-delay: 60ms; }
+      .spread-grid .gallery-shot:nth-child(even) { --photo-delay: 45ms; }
       .gallery-shot figcaption { font-size: .83rem; padding-top: .65rem; }
       .gallery-shot .detail-link { font-size: .76rem; }
       .zoom-mark { opacity: .96; translate: none; width: 1.52rem; height: 1.52rem; }
       .artist-spread { grid-template-columns: minmax(0,1fr); max-width: 30rem; gap: 1.7rem; }
-      .artist-words { gap: .8rem; --reveal-delay: 0ms; }
+      .artist-words { gap: .8rem; }
       .artist-words h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
       .edition-footer { display: grid; grid-template-columns: 1fr auto; gap: .68rem; }
       .edition-footer .edition-brand { width: 8.1rem; }
@@ -429,13 +442,13 @@
       .gallery-ripple { display: none; }
     }
   </style>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=scroll-motion" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="edition-header">
     <div class="header-bar page-width">
-      <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chandaâ€™s Photography"></a>
+      <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography"></a>
       <nav class="edition-nav" aria-label="Main navigation">
         <a href="#galleries">Gallery</a>
         <a href="#reviews">Reviews</a>
@@ -467,29 +480,29 @@
         <a class="edition-cta" href="#galleries">Explore the gallery<span class="round-plus" aria-hidden="true"></span></a>
       </div>
       <figure class="cover-image" data-motion-scene>
-        <img src="maternity-red.jpg" width="683" height="1024" fetchpriority="high" alt="An expectant mother in a red dress in a sunlit field" data-depth="82">
-        <figcaption class="cover-location">Boerne, Texas Â· Serving Greater San Antonio</figcaption>
+        <img src="maternity-red.jpg" width="683" height="1024" fetchpriority="high" alt="An expectant mother in a red dress in a sunlit field" data-depth="55">
+        <figcaption class="cover-location">Boerne, Texas · Serving Greater San Antonio</figcaption>
       </figure>
     </section>
 
     <section class="editorial-quote" id="reviews" aria-label="Client review">
-      <figure class="quote-print left" data-motion-scene data-reveal aria-hidden="true">
-        <img src="family-mother.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="-32">
+      <figure class="quote-print left" aria-hidden="true">
+        <img src="family-mother.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="">
       </figure>
-      <figure class="quote-center" data-reveal>
+      <figure class="quote-center" data-reveal="copy">
         <span class="spark quote-flare" aria-hidden="true"></span>
-        <blockquote>â€œChanda is the <em>baby whisperer!</em> Not only was she great, but her studio is stunning!â€</blockquote>
+        <blockquote>“Chanda is the <em>baby whisperer!</em> Not only was she great, but her studio is stunning!”</blockquote>
         <figcaption class="quote-credit">Merideth S.</figcaption>
         <a class="detail-link" href="https://chandasphotography.com/raves-oh-baby/">Read more client reviews</a>
       </figure>
-      <figure class="quote-print right" data-motion-scene data-reveal aria-hidden="true">
-        <img src="newborn-lace.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="36">
+      <figure class="quote-print right" aria-hidden="true">
+        <img src="newborn-lace.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="">
       </figure>
     </section>
 
     <section class="editorial-gallery" id="galleries" aria-labelledby="gallery-title">
-      <div class="spread-heading" data-motion-scene data-reveal>
-        <div class="spread-track" data-drift="117">
+      <div class="spread-heading">
+        <div class="spread-track">
           <span class="spread-echo" aria-hidden="true">Moments</span>
           <span class="spark" aria-hidden="true"></span>
           <h2 id="gallery-title">Portraits</h2>
@@ -498,50 +511,50 @@
         </div>
       </div>
       <div class="spread-grid reel page-width" id="portfolio">
-        <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal data-portrait data-caption="Newborn" aria-label="Enlarge newborn portrait" aria-haspopup="dialog">
-            <img src="newborn-bow.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A sleeping newborn wearing a bow and holding a tiny stuffed bear" data-depth="43" style="--focus:55% 45%">
+        <figure class="gallery-shot" data-motion-scene data-reveal="gallery">
+          <button class="photograph" type="button" data-portrait data-caption="Newborn" aria-label="Enlarge newborn portrait" aria-haspopup="dialog">
+            <img src="newborn-bow.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A sleeping newborn wearing a bow and holding a tiny stuffed bear" data-depth="17" style="--focus:55% 45%">
             <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption data-reveal><span>Newborn</span><a class="detail-link" aria-label="View the newborn gallery" href="https://chandasphotography.com/gallery/san-antonio-baby-photography-gallery/">View gallery</a></figcaption>
+          <figcaption><span>Newborn</span><a class="detail-link" aria-label="View the newborn gallery" href="https://chandasphotography.com/gallery/san-antonio-baby-photography-gallery/">View gallery</a></figcaption>
         </figure>
-        <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal data-portrait data-caption="Maternity" aria-label="Enlarge maternity portrait" aria-haspopup="dialog">
-            <img src="maternity-river.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="An expectant mother beside a sunlit river" data-depth="-58" style="--focus:51% 48%">
+        <figure class="gallery-shot" data-motion-scene data-reveal="gallery">
+          <button class="photograph" type="button" data-portrait data-caption="Maternity" aria-label="Enlarge maternity portrait" aria-haspopup="dialog">
+            <img src="maternity-river.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="An expectant mother beside a sunlit river" data-depth="32" style="--focus:51% 48%">
             <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption data-reveal><span>Maternity</span><a class="detail-link" aria-label="View the maternity gallery" href="https://chandasphotography.com/gallery/san-antonio-maternity-photography-gallery/">View gallery</a></figcaption>
+          <figcaption><span>Maternity</span><a class="detail-link" aria-label="View the maternity gallery" href="https://chandasphotography.com/gallery/san-antonio-maternity-photography-gallery/">View gallery</a></figcaption>
         </figure>
-        <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal data-portrait data-caption="Milestones" aria-label="Enlarge baby milestone portrait" aria-haspopup="dialog">
-            <img src="milestone.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A smiling baby in a tiny party hat for a milestone portrait" data-depth="40" style="--focus:50% 41%">
+        <figure class="gallery-shot" data-reveal="gallery">
+          <button class="photograph" type="button" data-portrait data-caption="Milestones" aria-label="Enlarge baby milestone portrait" aria-haspopup="dialog">
+            <img src="milestone.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A smiling baby in a tiny party hat for a milestone portrait" style="--focus:50% 41%">
             <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption data-reveal><span>Milestones</span><a class="detail-link" aria-label="View the milestone and cake smash gallery" href="https://chandasphotography.com/cake-smash/">View gallery</a></figcaption>
+          <figcaption><span>Milestones</span><a class="detail-link" aria-label="View the milestone and cake smash gallery" href="https://chandasphotography.com/cake-smash/">View gallery</a></figcaption>
         </figure>
-        <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal data-portrait data-caption="Family" aria-label="Enlarge family portrait" aria-haspopup="dialog">
-            <img src="family-together.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="Two parents holding their smiling baby" data-depth="-47" style="--focus:56% 39%">
+        <figure class="gallery-shot" data-motion-scene data-reveal="gallery">
+          <button class="photograph" type="button" data-portrait data-caption="Family" aria-label="Enlarge family portrait" aria-haspopup="dialog">
+            <img src="family-together.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="Two parents holding their smiling baby" data-depth="22" style="--focus:56% 39%">
             <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption data-reveal><span>Family</span><a class="detail-link" aria-label="View the family gallery" href="https://chandasphotography.com/gallery/san-antonio-family-photography-gallery/">View gallery</a></figcaption>
+          <figcaption><span>Family</span><a class="detail-link" aria-label="View the family gallery" href="https://chandasphotography.com/gallery/san-antonio-family-photography-gallery/">View gallery</a></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="artist-spread" id="about" aria-labelledby="artist-title">
-      <figure class="artist-photo" data-reveal>
+      <figure class="artist-photo" data-reveal="portrait">
         <img src="chanda.jpg" width="1621" height="2560" loading="lazy" decoding="async" alt="Chanda Carter seated with her camera">
       </figure>
-      <div class="artist-words" data-reveal>
+      <div class="artist-words" data-reveal="copy">
         <h2 class="editorial-title" id="artist-title">Meet Chanda</h2>
-        <p>Iâ€™m a portrait photographer in Boerne, Texas, specializing in newborns and children. Iâ€™d love to photograph your family.</p>
+        <p>I’m a portrait photographer in Boerne, Texas, specializing in newborns and children. I’d love to photograph your family.</p>
         <a class="detail-link" href="https://chandasphotography.com/san-antonio-baby-photography-about-us/">More about Chanda</a>
       </div>
     </section>
 
     <section class="editorial-inquire" id="inquire" aria-labelledby="inquire-title">
-      <div data-reveal>
+      <div data-reveal="copy">
         <h2 class="editorial-title" id="inquire-title">Plan your session.</h2>
         <p>Portrait sessions in Boerne and Greater San Antonio, Texas.</p>
         <a class="edition-cta light" href="https://chandasphotography.com/contact-chanda/">Inquire with Chanda<span class="round-plus" aria-hidden="true"></span></a>
@@ -549,9 +562,9 @@
     </section>
   </main>
 
-  <footer class="edition-footer page-width" data-reveal>
-    <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chandaâ€™s Photography, back to top"></a>
-    <p>Photographs by <a href="https://chandasphotography.com/">Chandaâ€™s Photography</a></p>
+  <footer class="edition-footer page-width">
+    <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography, back to top"></a>
+    <p>Photographs by <a href="https://chandasphotography.com/">Chanda’s Photography</a></p>
     <nav aria-label="Studio links">
       <a class="detail-link" href="https://www.instagram.com/chandasphoto/">Instagram</a>
       <a class="detail-link" href="https://chandasphotography.com/contact-chanda/">Contact</a>
@@ -564,7 +577,10 @@
         <h2 class="display" id="lightbox-title">Portraits</h2>
         <form method="dialog"><button class="button button-outline" type="submit">Close</button></form>
       </div>
-      <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+      <figure>
+        <div class="lightbox-photo"><img alt=""></div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
       <div class="lightbox-controls">
         <button class="button button-outline" type="button" data-step="-1">Previous</button>
         <button class="button button-outline" type="button" data-step="1">Next</button>
@@ -588,6 +604,7 @@
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       const preview = document.querySelector('.lightbox');
       const previewPhoto = preview.querySelector('img');
+      const previewFrame = previewPhoto.parentElement;
       let previewTransition;
       previewPhoto.addEventListener('load', () => {
         if (reducedMotion.matches) return;
@@ -598,13 +615,13 @@
         );
       });
 
-      // A transparent canvas refracts a narrow moving band of the photograph.
-      // The original image stays visible outside the wave and on browsers without WebGL.
+      // Reuse one canvas for the two moving waves on a gallery or lightbox photograph.
       const canvas = document.createElement('canvas');
       canvas.className = 'gallery-ripple';
       canvas.setAttribute('aria-hidden', 'true');
       let renderer;
       let rippleFrame;
+      let pressedPhoto;
 
       function createRippleRenderer() {
         const gl = canvas.getContext('webgl', {
@@ -632,15 +649,22 @@
             vec2 delta = (uv - origin) * size / min(size.x, size.y);
             float distanceFromOrigin = length(delta);
             vec2 direction = delta / max(distanceFromOrigin, 0.001);
-            float radius = reach * (1.0 - pow(1.0 - progress, 1.35));
-            float crest = (distanceFromOrigin - radius) / (0.043 + 0.031 * progress);
-            float envelope = exp(-1.5 * crest * crest);
-            float fade = smoothstep(0.0, 0.09, progress) * (1.0 - smoothstep(0.38, 1.0, progress));
-            float bend = sin(crest * 2.7) * envelope;
-            vec2 refraction = direction * bend * fade * 2.6 / size;
-            vec3 color = texture2D(photo, photoOffset + (uv + refraction) * photoScale).rgb;
-            color *= 1.0 + bend * fade * 0.026;
-            gl_FragColor = vec4(color, envelope * fade * 0.78);
+            float radius = (reach + 0.14) * (1.0 - pow(1.0 - progress, 1.35));
+            float width = 0.048 + 0.028 * progress;
+            float crest = (distanceFromOrigin - radius) / width;
+            float trail = (distanceFromOrigin - radius + 0.16) / (width * 1.2);
+            float front = exp(-1.28 * crest * crest);
+            float wake = exp(-1.6 * trail * trail) * 0.55 * smoothstep(0.08, 0.19, progress);
+            float fade = smoothstep(0.0, 0.065, progress) * (1.0 - smoothstep(0.46, 1.0, progress));
+            float bend = sin(crest * 2.65) * front + sin(trail * 2.4) * wake;
+            float strength = clamp(min(size.x, size.y) * 0.054, 6.0, 18.0);
+            vec2 refraction = direction * bend * fade * strength / size;
+            vec2 texturePoint = photoOffset + uv * photoScale;
+            vec2 insidePhoto = step(vec2(0.0), texturePoint) * step(texturePoint, vec2(1.0));
+            vec3 color = texture2D(photo, texturePoint + refraction * photoScale).rgb;
+            color *= 1.0 + bend * fade * 0.065;
+            float coverage = smoothstep(0.045, 0.68, front + wake) * fade;
+            gl_FragColor = vec4(color, coverage * insidePhoto.x * insidePhoto.y * 0.94);
           }
         `);
         gl.compileShader(vertex);
@@ -679,12 +703,16 @@
         canvas.remove();
       }
 
-      function startRipple(event) {
-        if (reducedMotion.matches || !event.isPrimary) return;
-        if ((event.type === 'pointerenter') !== (event.pointerType === 'mouse')) return;
-        const frame = event.currentTarget;
-        const photo = frame.querySelector('img');
-        if (!photo.complete || !photo.naturalWidth) return;
+      function pointerPosition(event) {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        return {
+          x: Math.max(.04, Math.min(.96, (event.clientX - bounds.left) / bounds.width)),
+          y: Math.max(.04, Math.min(.96, (event.clientY - bounds.top) / bounds.height))
+        };
+      }
+
+      function startRipple(frame, photo, { x, y }) {
+        if (reducedMotion.matches || !photo.complete || !photo.naturalWidth) return;
         if (renderer === undefined) renderer = createRippleRenderer();
         if (!renderer || renderer.gl.isContextLost()) return;
         stopRipple();
@@ -695,8 +723,8 @@
         const resolution = Math.min(devicePixelRatio, 1.5, 760 / Math.max(bounds.width, bounds.height));
         canvas.width = Math.max(1, Math.round(bounds.width * resolution));
         canvas.height = Math.max(1, Math.round(bounds.height * resolution));
-        const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-        const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+        const insidePreview = frame === previewFrame;
+        const fitImage = insidePreview ? Math.min : Math.max;
         const [photoX, photoY] = getComputedStyle(photo).objectPosition.split(' ').map(
           (coordinate) => Number.parseFloat(coordinate) / 100
         );
@@ -714,14 +742,14 @@
 
         const start = performance.now();
         function render(now) {
-          const progress = Math.max(0, (now - start) / 1550);
-          if (progress >= 1 || preview.open || reducedMotion.matches || gl.isContextLost()) {
+          const progress = Math.max(0, (now - start) / 1750);
+          if (progress >= 1 || preview.open !== insidePreview || reducedMotion.matches || gl.isContextLost()) {
             stopRipple();
             return;
           }
           const frameBox = frame.getBoundingClientRect();
           const photoBox = photo.getBoundingClientRect();
-          const fit = Math.max(photoBox.width / photo.naturalWidth, photoBox.height / photo.naturalHeight);
+          const fit = fitImage(photoBox.width / photo.naturalWidth, photoBox.height / photo.naturalHeight);
           const photoWidth = photo.naturalWidth * fit;
           const photoHeight = photo.naturalHeight * fit;
           const photoLeft = photoBox.left + (photoBox.width - photoWidth) * photoX;
@@ -737,9 +765,40 @@
       }
 
       document.querySelectorAll('.photograph').forEach((frame) => {
-        frame.addEventListener('pointerenter', startRipple);
-        frame.addEventListener('pointerdown', startRipple, { passive: true });
+        const photo = frame.querySelector('img');
+        frame.addEventListener('pointerenter', (event) => {
+          if (event.isPrimary && event.pointerType === 'mouse') {
+            startRipple(frame, photo, pointerPosition(event));
+          }
+        });
+        frame.addEventListener('pointerdown', (event) => {
+          if (!event.isPrimary || event.button !== 0 || reducedMotion.matches) return;
+          pressedPhoto = {
+            src: photo.currentSrc || photo.src,
+            point: pointerPosition(event),
+            time: performance.now()
+          };
+        }, { passive: true });
+        frame.addEventListener('pointercancel', () => { pressedPhoto = undefined; });
       });
+      new MutationObserver(() => {
+        if (!preview.open) return;
+        const press = pressedPhoto;
+        pressedPhoto = undefined;
+        if (!press || previewPhoto.src !== press.src || performance.now() - press.time > 900) return;
+        previewPhoto.decode().then(() => {
+          if (!preview.open || previewPhoto.src !== press.src || reducedMotion.matches) return;
+          const { width, height } = previewFrame.getBoundingClientRect();
+          if (!width || !height) return;
+          const fit = Math.min(width / previewPhoto.naturalWidth, height / previewPhoto.naturalHeight);
+          const widthFraction = previewPhoto.naturalWidth * fit / width;
+          const heightFraction = previewPhoto.naturalHeight * fit / height;
+          startRipple(previewFrame, previewPhoto, {
+            x: .5 + (press.point.x - .5) * widthFraction,
+            y: .5 + (press.point.y - .5) * heightFraction
+          });
+        }).catch(() => {});
+      }).observe(preview, { attributes: true, attributeFilter: ['open'] });
       reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches) {
           stopRipple();
