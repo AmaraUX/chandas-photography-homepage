@@ -5,29 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Newborn, maternity, milestone, and family portrait photography by Chanda Carter in Boerne, Texas.">
-  <title>Chanda’s Photography | Portraits in Boerne, Texas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap">
+  <meta name="description" content="Newborn, maternity, milestone, and family portrait photography by Chanda Carter in Boerne and Greater San Antonio, Texas.">
+  <title>Chandaâ€™s Photography | Portraits in Boerne, Texas</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    /* Align the locally installed Blore display face with the bundled serif. */
+    @font-face {
+      font-family: "Blore Local";
+      src: local("Blore DEMO"), local("BloreDEMO"), local("Blore");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      size-adjust: 72%;
+      ascent-override: 122%;
+      descent-override: 61%;
+      line-gap-override: 0%;
+    }
     :root {
       --paper: #fff;
       --wine: #470d1a;
       --deep: #330812;
       --muted: #66444b;
       --rule: transparent;
-      --display: "Blore DEMO", "Blore", "GFS Didot", Didot, "Times New Roman", serif;
+      --display: "Blore Local", Italiana, Didot, Georgia, serif;
       --edge: clamp(1rem, 3.1vw, 3.6rem);
       --silk: cubic-bezier(.22, 1, .36, 1);
     }
-    .page-width { width: min(calc(100% - 2 * var(--edge)), 94rem); margin-inline: auto; }
-    .editorial-title { font: 400 clamp(2.7rem, 4.3vw, 5.3rem)/.93 var(--display); letter-spacing: -.06em; text-wrap: balance; }
+    .page-width {
+      width: min(calc(100% - 2 * var(--edge)), 94rem);
+      margin-inline: auto;
+    }
+    .editorial-title {
+      font: 400 clamp(2.7rem, 4.3vw, 5.3rem)/1.16 var(--display);
+      font-kerning: normal;
+      letter-spacing: -.012em;
+      text-wrap: balance;
+    }
     .edition-header { position: relative; z-index: 2; background: var(--paper); }
-    .header-bar { min-height: 5.9rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+    .header-bar {
+      min-height: 5.9rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
     .edition-brand { display: block; width: clamp(10.8rem, 16vw, 14.5rem); mix-blend-mode: multiply; }
-    .edition-brand img { display: block; width: 100%; height: auto; }
+    .edition-brand img { width: 100%; height: auto; }
     .edition-nav { display: flex; align-items: center; gap: clamp(1.8rem, 3.7vw, 4.2rem); }
     .edition-nav a, .phone-links a { font-size: .88rem; font-weight: 500; }
     .edition-nav a { padding: .55rem 0; transition: color .25s; }
@@ -35,155 +58,375 @@
     .header-bar > .edition-cta { justify-self: end; }
     .phone-menu { display: none; }
     .edition-cta {
-      display: inline-flex; align-items: center; justify-content: center; gap: .7rem; width: fit-content;
-      min-height: 2.9rem; padding: .43rem .48rem .43rem 1.07rem; border: 0;
-      border-radius: 100vw; background: var(--wine); color: var(--paper); font-size: .83rem;
-      font-weight: 600; white-space: nowrap; transition: background-color .25s, color .25s, transform .35s var(--silk);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      width: fit-content;
+      min-height: 2.9rem;
+      padding: .43rem .48rem .43rem 1.07rem;
+      border-radius: 100vw;
+      background: var(--wine);
+      color: var(--paper);
+      font-size: .83rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color .25s, color .25s, transform .35s var(--silk);
     }
     .edition-cta:hover { transform: translateY(-2px); background: var(--deep); }
     .edition-cta.light { background: var(--paper); color: var(--wine); }
     .edition-cta.light:hover { background: #efeff1; }
-    .round-plus { display: grid; place-items: center; width: 1.72rem; height: 1.72rem; border-radius: 50%; background: var(--paper); color: var(--wine); }
-    .round-plus::before, .round-plus::after { content: ""; grid-area: 1/1; width: .54rem; height: 1px; background: currentColor; }
+    .round-plus {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 1.72rem;
+      height: 1.72rem;
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--wine);
+    }
+    .round-plus::before, .round-plus::after {
+      content: "";
+      grid-area: 1/1;
+      width: .54rem;
+      height: 1px;
+      background: currentColor;
+    }
     .round-plus::after { transform: rotate(90deg); }
     .edition-cta.light .round-plus { background: var(--wine); color: var(--paper); }
-    .edition-cover { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr); min-height: clamp(36rem, calc(100svh - 5.9rem), 56rem); overflow: hidden; }
-    .cover-editorial { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.7rem, 1.8vw, 1.35rem); padding: 2.1rem clamp(1.2rem, 3vw, 3.3rem); text-align: center; background: var(--paper); }
-    .cover-copy-line { display: block; }
-    .cover-editorial h1 { font-size: clamp(2.8rem, 4.3vw, 5.45rem); text-transform: uppercase; }
-    .cover-inset { width: clamp(7.5rem, 12vw, 12.1rem); aspect-ratio: .81; overflow: hidden; background: var(--deep); }
+    .edition-cover {
+      display: grid;
+      grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+      min-height: clamp(36rem, calc(100svh - 5.9rem), 57rem);
+      overflow: hidden;
+    }
+    .cover-editorial {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1.1rem, 2.25vw, 2rem);
+      padding: 2.1rem clamp(1.2rem, 3vw, 3.3rem);
+      text-align: center;
+    }
+    .cover-copy-line { display: block; white-space: nowrap; }
+    .cover-editorial h1 {
+      font-size: clamp(2.05rem, 4.65vw, 6rem);
+      line-height: 1.11;
+      letter-spacing: .014em;
+      text-transform: uppercase;
+    }
+    .cover-inset {
+      width: clamp(8.9rem, 14.3vw, 14.5rem);
+      aspect-ratio: .76;
+      overflow: hidden;
+      background: var(--deep);
+    }
     .cover-inset img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; }
-    .cover-image { position: relative; overflow: hidden; background: var(--deep); }
-    .cover-image img, .photograph img, .artist-photo img { position: absolute; inset: -6% 0 auto; height: 112%; width: 100%; object-fit: cover; }
-    .cover-image img { object-position: 52% 40%; transform: translateY(var(--parallax-y, 0)); }
-    .cover-editorial > h1, .cover-editorial > a, .cover-inset { animation: editorial-arrive .85s var(--silk) both; }
-    .cover-inset { animation-delay: .14s; }
-    .cover-editorial > a { animation-delay: .20s; }
-    @keyframes editorial-arrive { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
-
-    .editorial-quote { position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; min-height: clamp(18rem, 27vw, 27rem); padding: clamp(3rem, 5.7vw, 5.6rem) var(--edge); text-align: center; background: #fff; }
-    .quote-center { position: relative; z-index: 1; display: grid; justify-items: center; gap: .9rem; max-width: min(39rem, 60vw); }
-    .quote-center blockquote { color: #302429; font: 400 clamp(1.6rem, 3.22vw, 3.15rem)/1.07 var(--display); letter-spacing: -.042em; text-wrap: balance; }
+    .cover-image, .photograph { position: relative; isolation: isolate; overflow: hidden; }
+    .cover-image { background: var(--deep); }
+    .cover-image img, .photograph img {
+      position: absolute;
+      inset: -6% 0 auto;
+      width: 100%;
+      height: 112%;
+      object-fit: cover;
+      transform: translate3d(0, clamp(-5.2%, var(--parallax-y, 0px), 5.2%), 0);
+    }
+    .cover-image img { object-position: 52% 40%; }
+    .cover-location {
+      position: absolute;
+      z-index: 1;
+      inset: auto 0 0;
+      padding: 2.2rem clamp(1rem, 3vw, 2.3rem) 1rem;
+      background: linear-gradient(transparent, #19070bd9);
+      color: white;
+      font-size: .79rem;
+      font-weight: 500;
+      letter-spacing: .012em;
+    }
+    .cover-editorial > *, .cover-location { animation: editorial-arrive .95s var(--silk) both; }
+    .cover-inset { animation-delay: .09s; }
+    .cover-editorial > a, .cover-location { animation-delay: .16s; }
+    @keyframes editorial-arrive {
+      from { opacity: 0; translate: 0 .8rem; }
+      to { opacity: 1; translate: none; }
+    }
+    .editorial-quote {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+      display: grid;
+      place-items: center;
+      min-height: clamp(18rem, 27vw, 28rem);
+      padding: clamp(3.2rem, 6.4vw, 6.1rem) var(--edge);
+      text-align: center;
+    }
+    .quote-center {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      gap: .95rem;
+      max-width: min(38rem, 60vw);
+    }
+    .quote-center blockquote {
+      color: #302429;
+      font: 400 clamp(1.35rem, 2.55vw, 2.5rem)/1.24 var(--sans);
+      letter-spacing: -.018em;
+      text-wrap: balance;
+    }
+    .quote-center em { font-family: Georgia, serif; }
     .quote-credit { font-size: .88rem; font-weight: 600; }
     .quote-center .detail-link { font-size: .79rem; font-weight: 400; }
     .quote-flare { width: 1.18rem; }
-    .quote-print { position: absolute; overflow: hidden; width: clamp(4.2rem, 12vw, 10rem); aspect-ratio: .98; border-radius: .48rem; box-shadow: 0 5px 17px #25071220; background: #efeff1; }
-    .quote-print img { width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--parallax-y, 0)) scale(1.09); }
-    .quote-print.left { left: max(3.7vw, 1rem); top: 23%; rotate: -13deg; }
+    .quote-print {
+      position: absolute;
+      overflow: hidden;
+      width: clamp(4.2rem, 12vw, 10rem);
+      aspect-ratio: 1;
+      border-radius: .48rem;
+      box-shadow: 0 5px 17px #25071220;
+      background: #efeff1;
+    }
+    .quote-print img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate3d(0, clamp(-6%, var(--parallax-y, 0px), 6%), 0) scale(1.14);
+    }
+    .quote-print.left { left: max(3.7vw, 1rem); top: 20%; rotate: -12deg; }
     .quote-print.left img { object-position: 44% 44%; }
-    .quote-print.right { right: max(3.7vw, 1rem); bottom: 19%; rotate: 12deg; }
+    .quote-print.right { right: max(3.7vw, 1rem); bottom: 16%; rotate: 12deg; }
     .quote-print.right img { object-position: 55% 32%; }
-
-    .editorial-gallery { padding: clamp(3.5rem, 7vw, 7.15rem) 0 clamp(3.7rem, 7.5vw, 7.5rem); }
-    .spread-heading { position: relative; overflow: hidden; padding-block: .22rem; }
-    .spread-track { position: relative; left: 50%; width: max-content; display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 5.4rem); transform: translateX(calc(-50% + var(--parallax-x, 0px))); }
-    .spread-track h2, .spread-echo { color: var(--wine); font: 400 clamp(4rem, 11vw, 12rem)/.93 var(--display); letter-spacing: -.072em; text-transform: uppercase; white-space: nowrap; }
+    .editorial-gallery {
+      padding: clamp(3.6rem, 7vw, 7.2rem) 0 clamp(3.7rem, 7.5vw, 7.5rem);
+      background: #fafafa;
+    }
+    .spread-heading {
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(.65rem, 1.25vw, 1.5rem);
+    }
+    .spread-track {
+      position: relative;
+      left: 50%;
+      width: max-content;
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 5.4rem);
+      transform: translate3d(calc(-50% + var(--parallax-x, 0px)), 0, 0);
+    }
+    .spread-track h2, .spread-echo {
+      color: var(--wine);
+      font: 400 clamp(4rem, 10.5vw, 12rem)/1.14 var(--display);
+      font-kerning: normal;
+      letter-spacing: .008em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
     .spread-track .spark { width: clamp(.9rem, 2.1vw, 2rem); }
-    .spread-grid { margin-top: clamp(2.6rem, 5.4vw, 5.9rem); display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(.65rem, 1.2vw, 1.1rem); row-gap: clamp(1.9rem, 4vw, 4.1rem); align-items: start; }
-    .gallery-shot:nth-child(1) { grid-column: 1 / span 3; margin-top: clamp(1.8rem, 5vw, 5.4rem); --ratio: .76; }
-    .gallery-shot:nth-child(2) { grid-column: 4 / span 4; --ratio: .74; }
-    .gallery-shot:nth-child(3) { grid-column: 8 / span 2; margin-top: clamp(2.5rem, 6.3vw, 6.3rem); --ratio: .64; }
-    .gallery-shot:nth-child(4) { grid-column: 10 / span 3; margin-top: clamp(.7rem, 2.6vw, 2.9rem); --ratio: .78; }
-    .gallery-shot:nth-child(5) { grid-column: 2 / span 5; --ratio: 1.42; }
-    .gallery-shot:nth-child(6) { grid-column: 8 / span 4; margin-top: clamp(.45rem, 3.4vw, 3.6rem); --ratio: 1.17; }
-    .photograph { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio, .75); overflow: hidden; padding: 0; border: 0; background: #efeff1; cursor: zoom-in; isolation: isolate; }
-    .photograph img { object-position: var(--focus,50% 50%); transform: translateY(var(--parallax-y,0)); transition: scale .9s var(--silk); }
-    .photograph:is(:hover,:focus-visible) img { scale: 1.045; }
-    .zoom-mark { position: absolute; right: .62rem; bottom: .62rem; color: var(--wine); transform: translateY(.22rem); opacity: 0; transition: transform .3s var(--silk), opacity .3s; }
-    .photograph:is(:hover,:focus-visible) .zoom-mark { opacity: 1; transform: none; }
-    .gallery-shot figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .7rem; padding-top: .6rem; color: var(--wine); font-size: .86rem; font-weight: 600; }
-    .detail-link { display: inline-block; width: fit-content; color: var(--wine); font-size: .83rem; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; }
+    .spread-grid {
+      margin-top: clamp(2.4rem, 5.1vw, 5.4rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.48fr) minmax(0, .96fr) minmax(0, 1.18fr);
+      gap: clamp(.65rem, 1.2vw, 1.2rem);
+      align-items: start;
+    }
+    .gallery-shot:nth-child(1) { margin-top: clamp(2rem, 5vw, 5rem); --ratio: .72; }
+    .gallery-shot:nth-child(2) { --ratio: .78; --reveal-delay: 65ms; }
+    .gallery-shot:nth-child(3) { margin-top: clamp(2.6rem, 7vw, 7rem); --ratio: .72; --reveal-delay: 120ms; }
+    .gallery-shot:nth-child(4) { margin-top: clamp(1rem, 3vw, 3.15rem); --ratio: .77; --reveal-delay: 165ms; }
+    .photograph {
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--ratio, .75);
+      padding: 0;
+      border: 0;
+      background: #ecebee;
+      cursor: zoom-in;
+    }
+    .photograph img {
+      object-position: var(--focus, 50% 50%);
+      transition: scale 1.1s var(--silk), clip-path 1.1s var(--silk);
+    }
+    @media (hover: hover) {
+      .photograph:hover img { scale: 1.018; }
+    }
+    .gallery-ripple {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .zoom-mark {
+      position: absolute;
+      z-index: 2;
+      right: .68rem;
+      bottom: .68rem;
+      opacity: 0;
+      translate: 0 .3rem;
+      transition: translate .4s var(--silk), opacity .35s var(--silk);
+    }
+    .photograph:is(:hover,:focus-visible) .zoom-mark { opacity: 1; translate: none; }
+    .gallery-shot figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .27rem .7rem;
+      padding-top: .8rem;
+      color: var(--wine);
+      font-size: .86rem;
+      font-weight: 600;
+    }
+    .detail-link {
+      display: inline-block;
+      width: fit-content;
+      color: var(--wine);
+      font-size: .83rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: .3em;
+      transition: color .25s;
+    }
     .detail-link:hover { color: #8e4257; }
-    .motion-enabled .spread-grid .photograph { transition: opacity .86s var(--silk), translate .86s var(--silk), clip-path 1.05s var(--silk); }
-    .motion-enabled .spread-grid .photograph:not(.is-revealed):not(:focus-within) { opacity: .36; translate: 0 .68rem; clip-path: inset(2% 2% 7%); }
-
-    .artist-spread { display: grid; grid-template-columns: 1.04fr .96fr; background: #fff; }
-    .artist-photo { position: relative; min-height: clamp(21rem, 37vw, 36rem); overflow: hidden; background: #efeff1; }
-    .artist-photo img { transform: translateY(var(--parallax-y,0)); object-position: 50% 32%; }
-    .artist-words { align-self: center; display: grid; justify-items: start; gap: 1.05rem; padding: clamp(1.7rem, 5vw, 5.2rem); }
-    .artist-words p { color: var(--muted); max-width: 25rem; font-size: .97rem; }
-    .editorial-inquire { margin-top: clamp(3rem, 6vw, 6rem); padding: clamp(3.2rem, 7vw, 7rem) var(--edge); text-align: center; background: var(--wine); color: var(--paper); }
+    .motion-enabled [data-reveal] {
+      transition: opacity .9s var(--silk), translate .95s var(--silk);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .motion-enabled [data-reveal]:not(.is-revealed):not(:focus-within) {
+      opacity: .1;
+      translate: 0 clamp(1.1rem, 2.7vw, 2rem);
+    }
+    .motion-enabled .photograph img { clip-path: inset(0); }
+    .motion-enabled .photograph:not(.is-revealed):not(:focus-within) img {
+      clip-path: inset(0 0 14% 0);
+    }
+    .artist-spread {
+      display: grid;
+      width: min(calc(100% - 2 * var(--edge)), 65rem);
+      grid-template-columns: minmax(0, .91fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 8vw, 7rem);
+      margin: clamp(3.7rem, 8vw, 8rem) auto;
+    }
+    .artist-photo { width: 100%; }
+    .artist-photo img { width: 100%; height: auto; }
+    .artist-words { display: grid; justify-items: start; gap: 1.15rem; --reveal-delay: 95ms; }
+    .artist-words p { color: var(--muted); max-width: 26rem; font-size: 1rem; }
+    .editorial-inquire {
+      padding: clamp(3.7rem, 7vw, 7rem) var(--edge);
+      text-align: center;
+      background: var(--wine);
+      color: var(--paper);
+    }
     .editorial-inquire > div { display: grid; justify-items: center; gap: 1.25rem; }
     .editorial-inquire h2 { font-size: clamp(2.6rem, 6.4vw, 6.8rem); }
     .editorial-inquire p { font-size: .93rem; color: #eadcda; }
-    .edition-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1.2rem; }
+    .edition-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      padding-block: 1.2rem;
+    }
     .edition-footer p, .edition-footer a { font-size: .84rem; }
     .edition-footer .edition-brand { width: clamp(9.1rem, 12vw, 11.2rem); }
     .edition-footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
     .lightbox, .lightbox .button { border: 0; }
     .lightbox .button-outline { background: #efeff1; color: var(--wine); }
     .lightbox img { touch-action: pan-y pinch-zoom; background: #efeff1; }
-    .zoom-mark { z-index: 2; }
-    .gallery-ripple {
-      position: absolute; z-index: 1; display: block; width: var(--ripple-size); aspect-ratio: 1;
-      border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle closest-side, transparent 30%, #ffffff59 34%, #170c1426 37%, transparent 43%, transparent 49%, #ffffff66 52%, #170c1436 55%, transparent 60%, transparent 67%, #ffffff78 70%, transparent 77%);
-      animation: spread-ripple 1.05s cubic-bezier(.14,.66,.28,1) both;
-    }
-    @keyframes spread-ripple {
-      from { opacity: .85; transform: translate(-50%, -50%) scale(.035); }
-      to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
-    }
+    .lightbox-bar .display { letter-spacing: .009em; line-height: 1.15; }
 
     @media (max-width: 50rem) {
       .header-bar { min-height: 4.45rem; grid-template-columns: 1fr auto; }
       .header-bar .edition-brand { width: clamp(9.3rem, 43vw, 11.5rem); }
       .edition-nav, .header-bar > .edition-cta { display: none; }
       .phone-menu { display: block; justify-self: end; }
-      .phone-menu summary { list-style: none; display: flex; align-items: center; gap: .62rem; min-height: 2.75rem; padding: .38rem .84rem; border-radius: 100vw; border: 0; background: #f3f3f5; font-size: .82rem; cursor: pointer; }
+      .phone-menu summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: .62rem;
+        min-height: 2.75rem;
+        padding: .38rem .84rem;
+        border-radius: 100vw;
+        background: #f3f3f5;
+        font-size: .82rem;
+        cursor: pointer;
+      }
       .phone-menu summary::-webkit-details-marker { display: none; }
       .menu-icon { position: relative; display: block; width: .9rem; height: .6rem; }
-      .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 1px; background: currentColor; }
+      .menu-icon::before, .menu-icon::after {
+        content: "";
+        position: absolute;
+        inset: 2px 0 auto;
+        height: 1px;
+        background: currentColor;
+      }
       .menu-icon::after { top: 7px; }
       .phone-menu[open] .menu-icon::before { transform: translateY(2.5px) rotate(45deg); }
       .phone-menu[open] .menu-icon::after { transform: translateY(-2.5px) rotate(-45deg); }
-      .phone-links { position: absolute; left: 0; right: 0; top: 100%; padding: .45rem var(--edge) .75rem; display: grid; background: var(--paper); box-shadow: 0 .8rem 1.5rem #33081212; }
+      .phone-links {
+        position: absolute;
+        inset: 100% 0 auto;
+        padding: .45rem var(--edge) .75rem;
+        display: grid;
+        background: var(--paper);
+        box-shadow: 0 .8rem 1.5rem #33081212;
+      }
       .phone-links a { display: block; padding: .83rem .15rem; }
-      .editorial-quote { min-height: 20rem; }
-      .quote-center { max-width: min(27rem, 75vw); }
-      .quote-print { opacity: .9; }
+      .quote-center { max-width: min(28rem, 72vw); }
       .quote-print.left { left: var(--edge); top: 8%; }
       .quote-print.right { right: var(--edge); bottom: 8%; }
-      .gallery-shot:nth-child(3) { grid-column: 8 / span 2; }
     }
     @media (max-width: 38rem) {
       .edition-cover { grid-template-columns: minmax(0,1fr); min-height: 0; }
-      .cover-image { grid-row: 1; height: clamp(18rem, 90vw, 29rem); }
+      .cover-image { grid-row: 1; height: clamp(19rem, 91vw, 30rem); }
       .cover-image img { object-position: 52% 38%; }
-      .cover-editorial { display: grid; grid-template-columns: minmax(0,1fr) clamp(3.5rem,19vw,5rem); align-items: center; justify-items: start; gap: .58rem .7rem; padding: 1.45rem .96rem; text-align: left; }
-      .cover-editorial h1 { font-size: clamp(1.65rem, 6.7vw, 2.65rem); line-height: .94; }
+      .cover-editorial {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) clamp(4.1rem, 21vw, 6.3rem);
+        align-items: center;
+        justify-items: start;
+        gap: .75rem 1rem;
+        padding: 1.6rem var(--edge) 1.8rem;
+        text-align: left;
+      }
+      .cover-editorial h1 { font-size: clamp(1.45rem, 6.4vw, 2.9rem); }
       .cover-inset { grid-area: 1 / 2 / 3 / 3; width: 100%; justify-self: end; }
-      .cover-editorial > a { grid-column: 1; margin-top: .5rem; }
+      .cover-editorial > a { grid-column: 1; }
       .edition-cta { font-size: .78rem; min-height: 2.75rem; }
-      .editorial-quote { min-height: 0; padding: 3rem var(--edge) 3.7rem; }
-      .quote-center { max-width: min(22rem, 78vw); gap: .8rem; }
-      .quote-center blockquote { font-size: clamp(1.43rem, 5.9vw, 2rem); }
-      .quote-print { width: clamp(2.5rem, 11.2vw, 4.2rem); }
-      .quote-print.left { top: 10%; left: 5%; }
-      .quote-print.right { bottom: 9%; right: 5%; }
+      .editorial-quote { min-height: 0; padding: 3.45rem var(--edge) 3.8rem; }
+      .quote-center { max-width: min(22rem, 79vw); gap: .75rem; }
+      .quote-center blockquote { font-size: clamp(1.24rem, 5.5vw, 1.85rem); }
+      .quote-print { width: clamp(2.5rem, 11vw, 3.9rem); }
+      .quote-print.left { top: 8%; left: 6%; }
+      .quote-print.right { bottom: 7%; right: 6%; }
       .spread-track { position: static; transform: none; width: auto; justify-content: center; }
       .spread-track > :not(h2) { display: none; }
-      .spread-track h2 { font-size: clamp(3rem, 13vw, 5.7rem); }
-      .spread-grid { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2.1rem; row-gap: 1.45rem; }
-      .spread-grid .gallery-shot:nth-child(n) { grid-column: auto; margin-top: 0; }
-      .spread-grid .gallery-shot:nth-child(odd) { margin-top: 1rem; }
-      .spread-grid .gallery-shot:nth-child(2) { --ratio: .68; }
-      .spread-grid .gallery-shot:nth-child(3) { --ratio: .83; }
-      .spread-grid .gallery-shot:nth-child(5), .spread-grid .gallery-shot:nth-child(6) { --ratio: .92; }
-      .gallery-shot figcaption { font-size: .81rem; }
-      .gallery-shot .detail-link { font-size: .75rem; }
-      .zoom-mark { opacity: .94; transform: none; width: 1.52rem; height: 1.52rem; }
-      .artist-spread { grid-template-columns: minmax(0,1fr); }
-      .artist-photo { min-height: 19rem; }
-      .artist-words { padding: 1.6rem 1.2rem 1.9rem; }
-      .artist-words h2 { font-size: 2.4rem; }
+      .spread-track h2 { font-size: clamp(2.85rem, 15vw, 5.7rem); }
+      .spread-grid { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 2rem; row-gap: 1.55rem; }
+      .spread-grid .gallery-shot { margin-top: 0; --reveal-delay: 0ms; }
+      .spread-grid .gallery-shot:nth-child(odd) { margin-top: 1.1rem; }
+      .spread-grid .gallery-shot:nth-child(even) { --reveal-delay: 60ms; }
+      .gallery-shot figcaption { font-size: .83rem; padding-top: .65rem; }
+      .gallery-shot .detail-link { font-size: .76rem; }
+      .zoom-mark { opacity: .96; translate: none; width: 1.52rem; height: 1.52rem; }
+      .artist-spread { grid-template-columns: minmax(0,1fr); max-width: 30rem; gap: 1.7rem; }
+      .artist-words { gap: .8rem; --reveal-delay: 0ms; }
+      .artist-words h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
       .edition-footer { display: grid; grid-template-columns: 1fr auto; gap: .68rem; }
       .edition-footer .edition-brand { width: 8.1rem; }
       .edition-footer p { grid-row: 2; grid-column: 1/-1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .motion-enabled .spread-grid .photograph { opacity: 1 !important; translate: none !important; clip-path: none !important; }
+      .gallery-ripple { display: none; }
     }
   </style>
   <script src="site.js" defer></script>
@@ -192,162 +435,318 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="edition-header">
     <div class="header-bar page-width">
-      <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography"></a>
+      <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chandaâ€™s Photography"></a>
       <nav class="edition-nav" aria-label="Main navigation">
-        <a href="#galleries">Gallery</a><a href="#reviews">Reviews</a><a href="#about">Meet Chanda</a>
+        <a href="#galleries">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#about">Meet Chanda</a>
       </nav>
       <a class="edition-cta" href="#inquire">Inquire<span class="round-plus" aria-hidden="true"></span></a>
       <details class="phone-menu">
         <summary>Menu<span class="menu-icon" aria-hidden="true"></span></summary>
         <nav class="phone-links" aria-label="Mobile navigation">
-          <a href="#galleries">Gallery</a><a href="#reviews">Reviews</a><a href="#about">Meet Chanda</a><a href="#inquire">Inquire</a>
+          <a href="#galleries">Gallery</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#about">Meet Chanda</a>
+          <a href="#inquire">Inquire</a>
         </nav>
       </details>
     </div>
   </header>
+
   <main id="main">
     <section class="edition-cover" aria-labelledby="cover-title">
       <div class="cover-editorial">
-        <h1 class="editorial-title" id="cover-title"><span class="cover-copy-line">Portraits for</span><span class="cover-copy-line">Generations.</span></h1>
-        <figure class="cover-inset"><img src="newborn-knit.jpg" width="683" height="1024" alt="A sleeping newborn nestled in a woven bassinet"></figure>
+        <h1 class="editorial-title" id="cover-title">
+          <span class="cover-copy-line">Portraits for</span>
+          <span class="cover-copy-line">Generations.</span>
+        </h1>
+        <figure class="cover-inset">
+          <img src="newborn-knit.jpg" width="683" height="1024" alt="A sleeping newborn curled up in a woven basket">
+        </figure>
         <a class="edition-cta" href="#galleries">Explore the gallery<span class="round-plus" aria-hidden="true"></span></a>
       </div>
       <figure class="cover-image" data-motion-scene>
-        <img src="maternity-red.jpg" width="683" height="1024" fetchpriority="high" alt="An expectant mother in a red dress in a sunlit field" data-depth="13">
+        <img src="maternity-red.jpg" width="683" height="1024" fetchpriority="high" alt="An expectant mother in a red dress in a sunlit field" data-depth="82">
+        <figcaption class="cover-location">Boerne, Texas Â· Serving Greater San Antonio</figcaption>
       </figure>
     </section>
 
     <section class="editorial-quote" id="reviews" aria-label="Client review">
-      <figure class="quote-print left" data-motion-scene aria-hidden="true"><img src="family-mother.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="-12"></figure>
+      <figure class="quote-print left" data-motion-scene data-reveal aria-hidden="true">
+        <img src="family-mother.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="-32">
+      </figure>
       <figure class="quote-center" data-reveal>
         <span class="spark quote-flare" aria-hidden="true"></span>
-        <blockquote>“Chanda is a <em>baby whisperer!</em> Not only was she great, but her studio is stunning!!”</blockquote>
-        <figcaption class="quote-credit">Meredith S.</figcaption>
+        <blockquote>â€œChanda is the <em>baby whisperer!</em> Not only was she great, but her studio is stunning!â€</blockquote>
+        <figcaption class="quote-credit">Merideth S.</figcaption>
         <a class="detail-link" href="https://chandasphotography.com/raves-oh-baby/">Read more client reviews</a>
       </figure>
-      <figure class="quote-print right" data-motion-scene aria-hidden="true"><img src="newborn-lace.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="12"></figure>
+      <figure class="quote-print right" data-motion-scene data-reveal aria-hidden="true">
+        <img src="newborn-lace.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="" data-depth="36">
+      </figure>
     </section>
 
     <section class="editorial-gallery" id="galleries" aria-labelledby="gallery-title">
-      <div class="spread-heading" data-motion-scene>
-        <div class="spread-track" data-drift="84">
-          <span class="spread-echo" aria-hidden="true">Moments</span><span class="spark" aria-hidden="true"></span>
+      <div class="spread-heading" data-motion-scene data-reveal>
+        <div class="spread-track" data-drift="117">
+          <span class="spread-echo" aria-hidden="true">Moments</span>
+          <span class="spark" aria-hidden="true"></span>
           <h2 id="gallery-title">Portraits</h2>
-          <span class="spark" aria-hidden="true"></span><span class="spread-echo" aria-hidden="true">Moments</span>
+          <span class="spark" aria-hidden="true"></span>
+          <span class="spread-echo" aria-hidden="true">Moments</span>
         </div>
       </div>
       <div class="spread-grid reel page-width" id="portfolio">
         <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Newborn" aria-label="Enlarge newborn portrait" aria-haspopup="dialog">
-            <img src="newborn-bow.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A newborn sleeping in a linen bow beside a plush toy" data-depth="17" style="--focus:55% 45%">
+          <button class="photograph" type="button" data-reveal data-portrait data-caption="Newborn" aria-label="Enlarge newborn portrait" aria-haspopup="dialog">
+            <img src="newborn-bow.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A sleeping newborn wearing a bow and holding a tiny stuffed bear" data-depth="43" style="--focus:55% 45%">
             <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption><span>Newborn</span><a class="detail-link" href="https://chandasphotography.com/gallery/san-antonio-baby-photography-gallery/">View gallery</a></figcaption>
+          <figcaption data-reveal><span>Newborn</span><a class="detail-link" aria-label="View the newborn gallery" href="https://chandasphotography.com/gallery/san-antonio-baby-photography-gallery/">View gallery</a></figcaption>
         </figure>
         <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Maternity" aria-label="Enlarge maternity portrait" aria-haspopup="dialog">
-            <img src="maternity-river.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A mother-to-be beside a sunlit river" data-depth="-20" style="--focus:51% 48%">
+          <button class="photograph" type="button" data-reveal data-portrait data-caption="Maternity" aria-label="Enlarge maternity portrait" aria-haspopup="dialog">
+            <img src="maternity-river.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="An expectant mother beside a sunlit river" data-depth="-58" style="--focus:51% 48%">
             <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption><span>Maternity</span><a class="detail-link" href="https://chandasphotography.com/gallery/san-antonio-maternity-photography-gallery/">View gallery</a></figcaption>
+          <figcaption data-reveal><span>Maternity</span><a class="detail-link" aria-label="View the maternity gallery" href="https://chandasphotography.com/gallery/san-antonio-maternity-photography-gallery/">View gallery</a></figcaption>
         </figure>
         <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Milestones" aria-label="Enlarge baby milestone portrait" aria-haspopup="dialog">
-            <img src="milestone.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A smiling baby sitting up for a milestone portrait" data-depth="14" style="--focus:50% 41%">
+          <button class="photograph" type="button" data-reveal data-portrait data-caption="Milestones" aria-label="Enlarge baby milestone portrait" aria-haspopup="dialog">
+            <img src="milestone.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="A smiling baby in a tiny party hat for a milestone portrait" data-depth="40" style="--focus:50% 41%">
             <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption><span>Milestones</span><a class="detail-link" href="https://chandasphotography.com/cake-smash/">View gallery</a></figcaption>
+          <figcaption data-reveal><span>Milestones</span><a class="detail-link" aria-label="View the milestone and cake smash gallery" href="https://chandasphotography.com/cake-smash/">View gallery</a></figcaption>
         </figure>
         <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Family" aria-label="Enlarge family portrait" aria-haspopup="dialog">
-            <img src="family-together.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="Parents holding their smiling baby" data-depth="-18" style="--focus:56% 38%">
+          <button class="photograph" type="button" data-reveal data-portrait data-caption="Family" aria-label="Enlarge family portrait" aria-haspopup="dialog">
+            <img src="family-together.jpg" width="683" height="1024" loading="lazy" decoding="async" alt="Two parents holding their smiling baby" data-depth="-47" style="--focus:56% 39%">
             <span class="round-plus zoom-mark" aria-hidden="true"></span>
           </button>
-          <figcaption><span>Family</span><a class="detail-link" href="https://chandasphotography.com/gallery/san-antonio-family-photography-gallery/">View gallery</a></figcaption>
-        </figure>
-        <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Newborn" aria-label="Enlarge newborn portrait with roses" aria-haspopup="dialog">
-            <img src="newborn-roses.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="A sleeping newborn next to a cluster of blush roses" data-depth="19" style="--focus:54% 46%">
-            <span class="round-plus zoom-mark" aria-hidden="true"></span>
-          </button>
-          <figcaption><span>Newborn</span></figcaption>
-        </figure>
-        <figure class="gallery-shot" data-motion-scene>
-          <button class="photograph" type="button" data-reveal="wipe" data-portrait data-caption="Maternity" aria-label="Enlarge maternity portrait of a couple" aria-haspopup="dialog">
-            <img src="maternity-couple.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="An expectant couple in a field at sunset" data-depth="-17" style="--focus:45% 52%">
-            <span class="round-plus zoom-mark" aria-hidden="true"></span>
-          </button>
-          <figcaption><span>Maternity</span></figcaption>
+          <figcaption data-reveal><span>Family</span><a class="detail-link" aria-label="View the family gallery" href="https://chandasphotography.com/gallery/san-antonio-family-photography-gallery/">View gallery</a></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="artist-spread page-width" id="about" aria-labelledby="artist-title">
-      <figure class="artist-photo" data-motion-scene><img src="chanda.jpg" width="1621" height="2560" loading="lazy" decoding="async" alt="Chanda Carter, portrait photographer" data-depth="14"></figure>
+    <section class="artist-spread" id="about" aria-labelledby="artist-title">
+      <figure class="artist-photo" data-reveal>
+        <img src="chanda.jpg" width="1621" height="2560" loading="lazy" decoding="async" alt="Chanda Carter seated with her camera">
+      </figure>
       <div class="artist-words" data-reveal>
         <h2 class="editorial-title" id="artist-title">Meet Chanda</h2>
-        <p>I’m a portrait photographer in Boerne, Texas, specializing in newborns and children. I’d love to photograph your family.</p>
+        <p>Iâ€™m a portrait photographer in Boerne, Texas, specializing in newborns and children. Iâ€™d love to photograph your family.</p>
         <a class="detail-link" href="https://chandasphotography.com/san-antonio-baby-photography-about-us/">More about Chanda</a>
       </div>
     </section>
+
     <section class="editorial-inquire" id="inquire" aria-labelledby="inquire-title">
       <div data-reveal>
         <h2 class="editorial-title" id="inquire-title">Plan your session.</h2>
-        <p>Portrait sessions in Boerne and the San Antonio area.</p>
+        <p>Portrait sessions in Boerne and Greater San Antonio, Texas.</p>
         <a class="edition-cta light" href="https://chandasphotography.com/contact-chanda/">Inquire with Chanda<span class="round-plus" aria-hidden="true"></span></a>
       </div>
     </section>
   </main>
-  <footer class="edition-footer page-width">
-    <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chanda’s Photography, back to top"></a>
-    <p>Photographs by <a href="https://chandasphotography.com/">Chanda’s Photography</a></p>
-    <nav aria-label="Studio links"><a class="detail-link" href="https://www.instagram.com/chandasphoto/">Instagram</a><a class="detail-link" href="https://chandasphotography.com/contact-chanda/">Contact</a></nav>
+
+  <footer class="edition-footer page-width" data-reveal>
+    <a class="edition-brand" href="#top"><img src="chandas-logo.webp" width="1540" height="560" alt="Chandaâ€™s Photography, back to top"></a>
+    <p>Photographs by <a href="https://chandasphotography.com/">Chandaâ€™s Photography</a></p>
+    <nav aria-label="Studio links">
+      <a class="detail-link" href="https://www.instagram.com/chandasphoto/">Instagram</a>
+      <a class="detail-link" href="https://chandasphotography.com/contact-chanda/">Contact</a>
+    </nav>
   </footer>
+
   <dialog class="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
-      <div class="lightbox-bar"><h2 class="display" id="lightbox-title">Portraits</h2><form method="dialog"><button class="button button-outline" type="submit">Close</button></form></div>
+      <div class="lightbox-bar">
+        <h2 class="display" id="lightbox-title">Portraits</h2>
+        <form method="dialog"><button class="button button-outline" type="submit">Close</button></form>
+      </div>
       <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-      <div class="lightbox-controls"><button class="button button-outline" type="button" data-step="-1">Previous</button><button class="button button-outline" type="button" data-step="1">Next</button></div>
+      <div class="lightbox-controls">
+        <button class="button button-outline" type="button" data-step="-1">Previous</button>
+        <button class="button button-outline" type="button" data-step="1">Next</button>
+      </div>
     </div>
   </dialog>
+
   <script>
-    const mobileNav = document.querySelector('.phone-menu');
-    const mobileMenuToggle = mobileNav.querySelector('summary');
-    mobileNav.querySelector('nav').addEventListener('click', (event) => {
-      if (event.target.closest('a')) mobileNav.open = false;
-    });
-    mobileNav.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && mobileNav.open) {
-        mobileNav.open = false;
-        mobileMenuToggle.focus();
+    (() => {
+      const mobileNav = document.querySelector('.phone-menu');
+      mobileNav.querySelector('nav').addEventListener('click', (event) => {
+        if (event.target.closest('a')) mobileNav.open = false;
+      });
+      mobileNav.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mobileNav.open) {
+          mobileNav.open = false;
+          mobileNav.querySelector('summary').focus();
+        }
+      });
+
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const preview = document.querySelector('.lightbox');
+      const previewPhoto = preview.querySelector('img');
+      let previewTransition;
+      previewPhoto.addEventListener('load', () => {
+        if (reducedMotion.matches) return;
+        previewTransition?.cancel();
+        previewTransition = previewPhoto.animate(
+          [{ opacity: .62, translate: '0 4px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 430, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+        );
+      });
+
+      // A transparent canvas refracts a narrow moving band of the photograph.
+      // The original image stays visible outside the wave and on browsers without WebGL.
+      const canvas = document.createElement('canvas');
+      canvas.className = 'gallery-ripple';
+      canvas.setAttribute('aria-hidden', 'true');
+      let renderer;
+      let rippleFrame;
+
+      function createRippleRenderer() {
+        const gl = canvas.getContext('webgl', {
+          alpha: true, antialias: false, depth: false, premultipliedAlpha: false
+        });
+        if (!gl) return null;
+
+        const vertex = gl.createShader(gl.VERTEX_SHADER);
+        gl.shaderSource(vertex, `
+          attribute vec2 position;
+          varying vec2 uv;
+          void main() {
+            uv = vec2(position.x + 1.0, 1.0 - position.y) * 0.5;
+            gl_Position = vec4(position, 0.0, 1.0);
+          }
+        `);
+        const fragment = gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(fragment, `
+          precision mediump float;
+          varying vec2 uv;
+          uniform sampler2D photo;
+          uniform vec2 origin, size, photoScale, photoOffset;
+          uniform float progress, reach;
+          void main() {
+            vec2 delta = (uv - origin) * size / min(size.x, size.y);
+            float distanceFromOrigin = length(delta);
+            vec2 direction = delta / max(distanceFromOrigin, 0.001);
+            float radius = reach * (1.0 - pow(1.0 - progress, 1.35));
+            float crest = (distanceFromOrigin - radius) / (0.043 + 0.031 * progress);
+            float envelope = exp(-1.5 * crest * crest);
+            float fade = smoothstep(0.0, 0.09, progress) * (1.0 - smoothstep(0.38, 1.0, progress));
+            float bend = sin(crest * 2.7) * envelope;
+            vec2 refraction = direction * bend * fade * 2.6 / size;
+            vec3 color = texture2D(photo, photoOffset + (uv + refraction) * photoScale).rgb;
+            color *= 1.0 + bend * fade * 0.026;
+            gl_FragColor = vec4(color, envelope * fade * 0.78);
+          }
+        `);
+        gl.compileShader(vertex);
+        gl.compileShader(fragment);
+        const program = gl.createProgram();
+        gl.attachShader(program, vertex);
+        gl.attachShader(program, fragment);
+        gl.linkProgram(program);
+        gl.deleteShader(vertex);
+        gl.deleteShader(fragment);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+        gl.useProgram(program);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const position = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(position);
+        gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        const uniforms = Object.fromEntries(
+          ['origin', 'size', 'photoScale', 'photoOffset', 'progress', 'reach'].map(
+            (name) => [name, gl.getUniformLocation(program, name)]
+          )
+        );
+        return { gl, uniforms };
       }
-    });
-    const rippleMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function startGalleryRipple(event) {
-      if (rippleMotion.matches || (event.type === 'pointerenter' && event.pointerType !== 'mouse')) return;
-      const frame = event.currentTarget;
-      const bounds = frame.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-      frame.querySelector('.gallery-ripple')?.remove();
-      const ripple = document.createElement('span');
-      ripple.className = 'gallery-ripple';
-      ripple.setAttribute('aria-hidden', 'true');
-      ripple.style.left = (event.clientX - bounds.left) + 'px';
-      ripple.style.top = (event.clientY - bounds.top) + 'px';
-      ripple.style.setProperty('--ripple-size', (Math.hypot(bounds.width, bounds.height) * 2.9) + 'px');
-      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
-      frame.append(ripple);
-    }
-    document.querySelectorAll('.photograph').forEach((frame) => {
-      frame.addEventListener('pointerenter', startGalleryRipple);
-      frame.addEventListener('pointerdown', startGalleryRipple, { passive: true });
-    });
-    const galleryPreviewImage = document.querySelector('.lightbox img');
-    galleryPreviewImage.addEventListener('load', () => {
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        galleryPreviewImage.animate([{ opacity: .28, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 330, easing: 'ease-out' });
+
+      function stopRipple() {
+        cancelAnimationFrame(rippleFrame);
+        rippleFrame = undefined;
+        canvas.remove();
       }
-    });
+
+      function startRipple(event) {
+        if (reducedMotion.matches || !event.isPrimary) return;
+        if ((event.type === 'pointerenter') !== (event.pointerType === 'mouse')) return;
+        const frame = event.currentTarget;
+        const photo = frame.querySelector('img');
+        if (!photo.complete || !photo.naturalWidth) return;
+        if (renderer === undefined) renderer = createRippleRenderer();
+        if (!renderer || renderer.gl.isContextLost()) return;
+        stopRipple();
+
+        const bounds = frame.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const { gl, uniforms } = renderer;
+        const resolution = Math.min(devicePixelRatio, 1.5, 760 / Math.max(bounds.width, bounds.height));
+        canvas.width = Math.max(1, Math.round(bounds.width * resolution));
+        canvas.height = Math.max(1, Math.round(bounds.height * resolution));
+        const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+        const [photoX, photoY] = getComputedStyle(photo).objectPosition.split(' ').map(
+          (coordinate) => Number.parseFloat(coordinate) / 100
+        );
+        const reach = Math.hypot(Math.max(x, 1 - x) * bounds.width, Math.max(y, 1 - y) * bounds.height)
+          / Math.min(bounds.width, bounds.height);
+        try {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
+        } catch {
+          return;
+        }
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uniforms.origin, x, y);
+        gl.uniform1f(uniforms.reach, reach);
+        frame.append(canvas);
+
+        const start = performance.now();
+        function render(now) {
+          const progress = Math.max(0, (now - start) / 1550);
+          if (progress >= 1 || preview.open || reducedMotion.matches || gl.isContextLost()) {
+            stopRipple();
+            return;
+          }
+          const frameBox = frame.getBoundingClientRect();
+          const photoBox = photo.getBoundingClientRect();
+          const fit = Math.max(photoBox.width / photo.naturalWidth, photoBox.height / photo.naturalHeight);
+          const photoWidth = photo.naturalWidth * fit;
+          const photoHeight = photo.naturalHeight * fit;
+          const photoLeft = photoBox.left + (photoBox.width - photoWidth) * photoX;
+          const photoTop = photoBox.top + (photoBox.height - photoHeight) * photoY;
+          gl.uniform2f(uniforms.size, frameBox.width, frameBox.height);
+          gl.uniform2f(uniforms.photoScale, frameBox.width / photoWidth, frameBox.height / photoHeight);
+          gl.uniform2f(uniforms.photoOffset, (frameBox.left - photoLeft) / photoWidth, (frameBox.top - photoTop) / photoHeight);
+          gl.uniform1f(uniforms.progress, progress);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          rippleFrame = requestAnimationFrame(render);
+        }
+        rippleFrame = requestAnimationFrame(render);
+      }
+
+      document.querySelectorAll('.photograph').forEach((frame) => {
+        frame.addEventListener('pointerenter', startRipple);
+        frame.addEventListener('pointerdown', startRipple, { passive: true });
+      });
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+          stopRipple();
+          previewTransition?.cancel();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
